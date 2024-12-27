@@ -11,6 +11,11 @@
 		885D692E2D1F729400C0D4EF /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885D692D2D1F729400C0D4EF /* ContentView.swift */; };
 		885D69302D1F729600C0D4EF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 885D692F2D1F729600C0D4EF /* Assets.xcassets */; };
 		885D69332D1F729600C0D4EF /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 885D69322D1F729600C0D4EF /* Preview Assets.xcassets */; };
+		885D69412D1F73AF00C0D4EF /* KeybooardState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885D693C2D1F73AF00C0D4EF /* KeybooardState.swift */; };
+		885D69422D1F73AF00C0D4EF /* MIDIHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885D693D2D1F73AF00C0D4EF /* MIDIHelper.swift */; };
+		885D69442D1F73AF00C0D4EF /* Chords.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885D693F2D1F73AF00C0D4EF /* Chords.swift */; };
+		885D69452D1F73AF00C0D4EF /* PianoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885D69402D1F73AF00C0D4EF /* PianoView.swift */; };
+		885D69482D1F755900C0D4EF /* MIDIKit in Frameworks */ = {isa = PBXBuildFile; productRef = 885D69472D1F755900C0D4EF /* MIDIKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -20,6 +25,11 @@
 		885D692F2D1F729600C0D4EF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		885D69322D1F729600C0D4EF /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		885D69342D1F729600C0D4EF /* Listen.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Listen.entitlements; sourceTree = "<group>"; };
+		885D693B2D1F72C600C0D4EF /* MIDIKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = MIDIKit; path = ../../MIDIKit; sourceTree = "<group>"; };
+		885D693C2D1F73AF00C0D4EF /* KeybooardState.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = KeybooardState.swift; sourceTree = "<group>"; };
+		885D693D2D1F73AF00C0D4EF /* MIDIHelper.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MIDIHelper.swift; sourceTree = "<group>"; };
+		885D693F2D1F73AF00C0D4EF /* Chords.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Chords.swift; sourceTree = "<group>"; };
+		885D69402D1F73AF00C0D4EF /* PianoView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PianoView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -27,6 +37,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				885D69482D1F755900C0D4EF /* MIDIKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -36,8 +47,14 @@
 		885D691F2D1F729400C0D4EF = {
 			isa = PBXGroup;
 			children = (
+				885D693F2D1F73AF00C0D4EF /* Chords.swift */,
+				885D693C2D1F73AF00C0D4EF /* KeybooardState.swift */,
+				885D693D2D1F73AF00C0D4EF /* MIDIHelper.swift */,
+				885D69402D1F73AF00C0D4EF /* PianoView.swift */,
+				885D693A2D1F72C600C0D4EF /* Packages */,
 				885D692A2D1F729400C0D4EF /* Listen */,
 				885D69292D1F729400C0D4EF /* Products */,
+				885D69462D1F755900C0D4EF /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -69,6 +86,21 @@
 			path = "Preview Content";
 			sourceTree = "<group>";
 		};
+		885D693A2D1F72C600C0D4EF /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				885D693B2D1F72C600C0D4EF /* MIDIKit */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		885D69462D1F755900C0D4EF /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -85,6 +117,9 @@
 			dependencies = (
 			);
 			name = Listen;
+			packageProductDependencies = (
+				885D69472D1F755900C0D4EF /* MIDIKit */,
+			);
 			productName = Listen;
 			productReference = 885D69282D1F729400C0D4EF /* Listen.app */;
 			productType = "com.apple.product-type.application";
@@ -139,7 +174,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				885D69412D1F73AF00C0D4EF /* KeybooardState.swift in Sources */,
+				885D69442D1F73AF00C0D4EF /* Chords.swift in Sources */,
+				885D69452D1F73AF00C0D4EF /* PianoView.swift in Sources */,
 				885D692E2D1F729400C0D4EF /* ContentView.swift in Sources */,
+				885D69422D1F73AF00C0D4EF /* MIDIHelper.swift in Sources */,
 				885D692C2D1F729400C0D4EF /* ListenApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -336,6 +375,13 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		885D69472D1F755900C0D4EF /* MIDIKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MIDIKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 885D69202D1F729400C0D4EF /* Project object */;
 }

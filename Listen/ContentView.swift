@@ -1,26 +1,39 @@
 //
 //  ContentView.swift
-//  Listen
+//  Listener
 //
-//  Created by Stephen Rowe on 12/27/24.
+//  Created by Stephen Rowe on 12/10/24.
 //
 
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundColor(.accentColor)
-            Text("Hello, world!")
-        }
-        .padding()
+    
+    var chords = Chords()
+    var midiHelper: MIDIHelper
+    @ObservedObject var keyStates: KeyboardState
+    
+    
+    
+    init(midiHelper: MIDIHelper) {
+        self.midiHelper = midiHelper
+        keyStates = midiHelper.keyStates
+        
+        midiHelper.connectTo("modwave module")
     }
-}
-
-struct ContentView_Previews: PreviewProvider {
-    static var previews: some View {
-        ContentView()
+    
+    
+    var body: some View {
+        
+        VStack(spacing: 25){
+            Text(keyStates.getOnOffStatusAll() + chords.getChordName(midiHelper.getArrayNotesOn()))
+            
+            HStack(spacing: 0){
+                PianoView(midiHelper)
+                    .scaleEffect(0.33)
+            }
+        }
+        .frame(width: 1800,height: 600)
+        
     }
 }
