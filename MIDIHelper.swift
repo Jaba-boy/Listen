@@ -23,6 +23,7 @@ public class MIDIHelper: ObservableObject{
     
     let inputTag = "Listener"
     @Published var keyStates = KeyboardState()
+    //@Published var keyState = Array(repeating: false, count: 120)
     @Published var chord: Array<Int> = []
     var devices = [String]()
     
@@ -126,7 +127,7 @@ public class MIDIHelper: ObservableObject{
             print("\nNote On:", payload.note, payload.velocity, payload.channel)
             //print("Check status \(keyStates.getStatus(payload.note.number))")
             keyStates.setStatus(payload.note.number, status: true)
-            print("Check status \(keyStates.getStatus(payload.note.number))")
+            //print("Check status \(keyStates.getStatus(payload.note.number))")
             //print(keyStates.getOnOffStatusAll())
             print(keyStates.getStatusString(payload.note.number))
             updateChord()
