@@ -16,7 +16,5 @@ struct ListenApp: App {
         WindowGroup {
             ContentView(helper)
         }
-        .frame(width: 1800,height: 600)
-        
     }
 }

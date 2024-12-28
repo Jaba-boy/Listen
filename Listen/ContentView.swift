@@ -15,7 +15,7 @@ struct ContentView: View {
     
     
     
-    init(midiHelper: MIDIHelper) {
+    init(_ midiHelper: MIDIHelper) {
         self.midiHelper = midiHelper
         keyStates = midiHelper.keyStates
         

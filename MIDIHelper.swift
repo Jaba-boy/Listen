@@ -123,7 +123,7 @@ public class MIDIHelper: ObservableObject{
         case .noteOn(let payload):
             print("\nNote On:", payload.note, payload.velocity, payload.channel)
             //print("Check status \(keyStates.getStatus(payload.note.number))")
-            //keyStates.setStatus(payload.note.number, status: true)
+            keyStates.setStatus(payload.note.number, status: true)
             print("Check status \(keyStates.getStatus(payload.note.number))")
             //print(keyStates.getOnOffStatusAll())
             print(keyStates.getStatusString(payload.note.number))
@@ -131,7 +131,7 @@ public class MIDIHelper: ObservableObject{
         case .noteOff(let payload):
             print("\nNote Off:", payload.note, payload.velocity, payload.channel)
             //print("Check status \(keyStates.getStatus(payload.note.number))")
-            //keyStates.setStatus(payload.note.number, status: false)
+            keyStates.setStatus(payload.note.number, status: false)
             print("Check status \(keyStates.getStatus(payload.note.number))")
             //print(keyStates.getOnOffStatusAll())
             print(keyStates.getStatusString(payload.note.number))
