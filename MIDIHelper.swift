@@ -30,6 +30,8 @@ public class MIDIHelper: ObservableObject{
         
         
         
+        
+        
         do {
             try midiManager.start()
             try midiManager.addOutputConnection(to: .inputs(matching: .currentInputs()), tag: "modwave module")
