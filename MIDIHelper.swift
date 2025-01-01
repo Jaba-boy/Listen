@@ -50,10 +50,13 @@ public class MIDIHelper: ObservableObject{
         }
         devices = getMIDIDeviceList()
         print(devices)
+        connectTo("modwave module")
     }
     
     public func connectTo(_ to: String){
+        
         print(to)
+        
     }
     
     public func getArrayNotesOn() -> Array<Int>{

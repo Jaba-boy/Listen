@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		8858B73F2D20B13E000A7946 /* ScrollRealTimeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8858B73E2D20B13E000A7946 /* ScrollRealTimeView.swift */; };
 		885D692C2D1F729400C0D4EF /* ListenApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885D692B2D1F729400C0D4EF /* ListenApp.swift */; };
 		885D692E2D1F729400C0D4EF /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885D692D2D1F729400C0D4EF /* ContentView.swift */; };
 		885D69302D1F729600C0D4EF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 885D692F2D1F729600C0D4EF /* Assets.xcassets */; };
@@ -19,6 +20,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		8858B73E2D20B13E000A7946 /* ScrollRealTimeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrollRealTimeView.swift; sourceTree = "<group>"; };
 		885D69282D1F729400C0D4EF /* Listen.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Listen.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		885D692B2D1F729400C0D4EF /* ListenApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListenApp.swift; sourceTree = "<group>"; };
 		885D692D2D1F729400C0D4EF /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -51,6 +53,7 @@
 				885D693C2D1F73AF00C0D4EF /* KeybooardState.swift */,
 				885D693D2D1F73AF00C0D4EF /* MIDIHelper.swift */,
 				885D69402D1F73AF00C0D4EF /* PianoView.swift */,
+				8858B73E2D20B13E000A7946 /* ScrollRealTimeView.swift */,
 				885D693A2D1F72C600C0D4EF /* Packages */,
 				885D692A2D1F729400C0D4EF /* Listen */,
 				885D69292D1F729400C0D4EF /* Products */,
@@ -179,6 +182,7 @@
 				885D69452D1F73AF00C0D4EF /* PianoView.swift in Sources */,
 				885D692E2D1F729400C0D4EF /* ContentView.swift in Sources */,
 				885D69422D1F73AF00C0D4EF /* MIDIHelper.swift in Sources */,
+				8858B73F2D20B13E000A7946 /* ScrollRealTimeView.swift in Sources */,
 				885D692C2D1F729400C0D4EF /* ListenApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
