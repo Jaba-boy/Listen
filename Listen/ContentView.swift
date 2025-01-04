@@ -19,13 +19,14 @@ struct ContentView: View {
         self.midiHelper = midiHelper
         keyStates = midiHelper.keyStates
         
-        midiHelper.connectTo("modwave module")
+        
     }
     
     
     var body: some View {
         
         VStack(spacing: 25){
+            PickView()
             Text(keyStates.getOnOffStatusAll() + chords.getChordName(midiHelper.getArrayNotesOn()))
             
             HStack(spacing: 0){

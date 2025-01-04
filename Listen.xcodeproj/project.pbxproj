@@ -17,6 +17,7 @@
 		885D69442D1F73AF00C0D4EF /* Chords.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885D693F2D1F73AF00C0D4EF /* Chords.swift */; };
 		885D69452D1F73AF00C0D4EF /* PianoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885D69402D1F73AF00C0D4EF /* PianoView.swift */; };
 		885D69482D1F755900C0D4EF /* MIDIKit in Frameworks */ = {isa = PBXBuildFile; productRef = 885D69472D1F755900C0D4EF /* MIDIKit */; };
+		88791ACC2D29B10200C772A9 /* PickView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88791ACB2D29B10200C772A9 /* PickView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -32,6 +33,7 @@
 		885D693D2D1F73AF00C0D4EF /* MIDIHelper.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MIDIHelper.swift; sourceTree = "<group>"; };
 		885D693F2D1F73AF00C0D4EF /* Chords.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Chords.swift; sourceTree = "<group>"; };
 		885D69402D1F73AF00C0D4EF /* PianoView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PianoView.swift; sourceTree = "<group>"; };
+		88791ACB2D29B10200C772A9 /* PickView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -49,6 +51,7 @@
 		885D691F2D1F729400C0D4EF = {
 			isa = PBXGroup;
 			children = (
+				88791ACB2D29B10200C772A9 /* PickView.swift */,
 				885D693F2D1F73AF00C0D4EF /* Chords.swift */,
 				885D693C2D1F73AF00C0D4EF /* KeybooardState.swift */,
 				885D693D2D1F73AF00C0D4EF /* MIDIHelper.swift */,
@@ -180,6 +183,7 @@
 				885D69412D1F73AF00C0D4EF /* KeybooardState.swift in Sources */,
 				885D69442D1F73AF00C0D4EF /* Chords.swift in Sources */,
 				885D69452D1F73AF00C0D4EF /* PianoView.swift in Sources */,
+				88791ACC2D29B10200C772A9 /* PickView.swift in Sources */,
 				885D692E2D1F729400C0D4EF /* ContentView.swift in Sources */,
 				885D69422D1F73AF00C0D4EF /* MIDIHelper.swift in Sources */,
 				8858B73F2D20B13E000A7946 /* ScrollRealTimeView.swift in Sources */,

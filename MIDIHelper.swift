@@ -15,7 +15,7 @@ public class MIDIHelper: ObservableObject{
     
     
     
-    private let midiManager = MIDIManager(
+    public let midiManager = MIDIManager(
         clientName: "Listener",
         model: "Listener",
         manufacturer: "S Rowe"
@@ -35,7 +35,8 @@ public class MIDIHelper: ObservableObject{
         
         do {
             try midiManager.start()
-            try midiManager.addOutputConnection(to: .inputs(matching: .currentInputs()), tag: "modwave module")
+            let endpoints = midiManager.endpoints.inputs
+            try midiManager.addOutputConnection(to: .inputs(endpoints), tag: "modwave module")
             try midiManager.addInputConnection(to: .allOutputs, tag: inputTag,
                                                receiver: .events { [weak self] events, timeStamp, source in
                 // Note: this handler will be called on a background thread so be
@@ -104,8 +105,11 @@ public class MIDIHelper: ObservableObject{
     
     func sendMIDIOn(_ note: UInt7) -> Void{
         do{
-            let conn = midiManager.managedOutputConnections["modwave module"]
-            try conn?.send(event: .noteOn( note, velocity: .midi1(90), channel: 0x0))
+            guard let conn = midiManager.managedOutputConnections["modwave module"] else{
+                print("Could connect to a managedOutputConnection")
+                return
+            }
+            try conn.send(event: .noteOn( note, velocity: .midi1(127), channel: 0x0))
         }
         catch{
             print(error)
@@ -114,8 +118,11 @@ public class MIDIHelper: ObservableObject{
     
     func sendMIDIOff(_ note: UInt7) -> Void{
         do{
-            let conn = midiManager.managedOutputConnections["modwave module"]
-            try conn?.send(event: .noteOff(note, velocity: .midi1(90), channel: 0x0))
+            guard let conn = midiManager.managedOutputConnections["modwave module"] else{
+                print("Could not create connection to send noteoff")
+                return
+            }
+            try conn.send(event: .noteOff(note, velocity: .midi1(0), channel: 0x0))
         }
         catch{
             print(error)
