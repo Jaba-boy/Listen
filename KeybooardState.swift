@@ -22,7 +22,7 @@ class KeyboardState: ObservableObject{
     init(){
         
         var runningCount = 0
-        //let name = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"]
+        let name = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"]
         for octave in -2..<8{
             for index in 0..<12 {
                 midinotes[runningCount + index] = (scale[index],octave)
@@ -33,6 +33,10 @@ class KeyboardState: ObservableObject{
     }
     
     public var debugOut = false
+    
+    
+   
+    
     
     public func getStatus(_ midinum: MIDINumber) -> Bool{
         if midinum >= 0 && midinum < 120{
@@ -47,6 +51,26 @@ class KeyboardState: ObservableObject{
         
         return false
     }
+    
+    public func getNoteName(_ midinum: MIDINumber) ->String{
+        
+        var note = midinotes[Int(midinum)]
+        return "\(note.0)\(note.1)"
+            
+    }
+    
+    public func getNotesOn() -> String{
+        //var arrayOn: [String] = []
+        var retString = "[   "
+        for i in 0..<keyState.count{
+            if keyState[i]{
+                retString += getNoteName(UInt7(i)) + "   "
+                
+            }
+        }
+        return retString + "]"
+    }
+    
     public func getStatusString(_ midinum: MIDINumber) -> String {
         if midinum >= 0 && midinum < 120{
             let name = midinotes[Int(midinum)]

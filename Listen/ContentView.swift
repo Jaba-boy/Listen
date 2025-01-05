@@ -25,16 +25,20 @@ struct ContentView: View {
     
     var body: some View {
         
-        VStack(spacing: 25){
+        VStack(spacing: 45){
             PickView()
+            Text("MIDI Scale - Notes State: 0 - 119")
             Text(keyStates.getOnOffStatusAll() + chords.getChordName(midiHelper.getArrayNotesOn()))
-            
-            HStack(spacing: 0){
+            Text("Notes On")
+            Text(keyStates.getNotesOn())
+            ZStack{
                 PianoView(midiHelper)
-                    .scaleEffect(0.33)
+                    .scaleEffect(0.2)
             }
         }
-        .frame(width: 1800,height: 600)
+        
+        .frame(width: 800,height: 400)
+        .padding()
         
     }
 }

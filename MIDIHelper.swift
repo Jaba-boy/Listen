@@ -23,7 +23,7 @@ public class MIDIHelper: ObservableObject{
     
     let inputTag = "Listener"
     @Published var keyStates = KeyboardState()
-    //@Published var keyState = Array(repeating: false, count: 120)
+    @Published var keyState = Array(repeating: false, count: 120)
     @Published var chord: Array<Int> = []
     var devices = [String]()
     
