@@ -16,7 +16,7 @@ struct PianoView: View{
     
     @ObservedObject var keyboardState: KeyboardState
     //var keyState = Array<Bool>(repeating: false, count: 120)
-    private var keyState = [Bool]()
+    public var keyState = [Bool]()
     
     init(_ helper: MIDIHelper){
         self.midiHelper = helper
@@ -34,7 +34,7 @@ struct PianoView: View{
                 
                 FirstWhitePianoKey( 21).onTapGesture {  //A -1   /Two Keys
                     midiHelper.toggleNote(21)
-                    
+                    //keyboardState.keyState[21] = true
                 }
                 .offset(x: 0, y: 0)
                 .foregroundColor(keyState[21] ? .teal : .white)

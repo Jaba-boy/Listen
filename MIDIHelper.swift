@@ -28,7 +28,7 @@ public class MIDIHelper: ObservableObject{
     var devices = [String]()
     
     public init() {
-        
+        self.keyState = keyStates.keyState
         
         
         
@@ -59,6 +59,16 @@ public class MIDIHelper: ObservableObject{
         print(to)
         
     }
+    
+    public func clear(){
+        for index in 0..<keyStates.keyState.count{
+            if keyStates.keyState[index] == true {
+                sendMIDIOff(UInt7(index))
+                
+            }
+        }
+    }
+    
     
     public func getArrayNotesOn() -> Array<Int>{
         var notesOn: Array<Int> = []
@@ -94,9 +104,11 @@ public class MIDIHelper: ObservableObject{
     func toggleNote(_ note: UInt7){
         if keyStates.getStatus(note){
             sendMIDIOff(note)
+            //keyStates.setStatus(note, status: false)
             
         } else {
             sendMIDIOn(note)
+            //keyStates.setStatus(note, status: true)
         }
     }
     public func getNoteState(_ note: UInt7) -> Bool{
@@ -114,6 +126,7 @@ public class MIDIHelper: ObservableObject{
         catch{
             print(error)
         }
+        keyStates.setStatus(note, status: true)
     }
     
     func sendMIDIOff(_ note: UInt7) -> Void{
@@ -127,6 +140,7 @@ public class MIDIHelper: ObservableObject{
         catch{
             print(error)
         }
+        keyStates.setStatus(note, status: false)
     }
    
     private func received(midiEvent: MIDIEvent) {
@@ -141,6 +155,7 @@ public class MIDIHelper: ObservableObject{
             //print(keyStates.getOnOffStatusAll())
             print(keyStates.getStatusString(payload.note.number))
             updateChord()
+            sendMIDIOn(payload.note.number)
         case .noteOff(let payload):
             print("\nNote Off:", payload.note, payload.velocity, payload.channel)
             //print("Check status \(keyStates.getStatus(payload.note.number))")
@@ -149,6 +164,7 @@ public class MIDIHelper: ObservableObject{
             //print(keyStates.getOnOffStatusAll())
             print(keyStates.getStatusString(payload.note.number))
             updateChord()
+            sendMIDIOff(payload.note.number)
         case .cc(let payload):
             print("CC:", payload.controller, payload.value, payload.channel)
             
@@ -162,3 +178,4 @@ public class MIDIHelper: ObservableObject{
         }
     }
 }
+
