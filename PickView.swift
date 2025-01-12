@@ -29,7 +29,7 @@ struct PickView: View {
         }
         
         private func getMIDIDeviceList() -> [String] {
-            var deviceNames = [String]()
+            var deviceNames: Array<String> = [""]
             
             let numberOfDevices = MIDIGetNumberOfDevices()
             for index in 0..<numberOfDevices {
@@ -44,8 +44,4 @@ struct PickView: View {
         }
 }
 
-struct PickView_Previews: PreviewProvider {
-    static var previews: some View {
-        PickView()
-    }
-}
+

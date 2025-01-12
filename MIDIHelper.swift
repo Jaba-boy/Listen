@@ -36,6 +36,7 @@ public class MIDIHelper: ObservableObject{
         do {
             try midiManager.start()
             let endpoints = midiManager.endpoints.inputs
+            try midiManager.addOutputConnection(to: .inputs(endpoints), tag: "AudioBox USB 96")
             try midiManager.addOutputConnection(to: .inputs(endpoints), tag: "modwave module")
             try midiManager.addInputConnection(to: .allOutputs, tag: inputTag,
                                                receiver: .events { [weak self] events, timeStamp, source in
@@ -117,7 +118,7 @@ public class MIDIHelper: ObservableObject{
     
     func sendMIDIOn(_ note: UInt7) -> Void{
         do{
-            guard let conn = midiManager.managedOutputConnections["modwave module"] else{
+            guard let conn = midiManager.managedOutputConnections["AudioBox USB 96"] else{
                 print("Could connect to a managedOutputConnection")
                 return
             }
@@ -131,7 +132,7 @@ public class MIDIHelper: ObservableObject{
     
     func sendMIDIOff(_ note: UInt7) -> Void{
         do{
-            guard let conn = midiManager.managedOutputConnections["modwave module"] else{
+            guard let conn = midiManager.managedOutputConnections["AudioBox USB 96"] else{
                 print("Could not create connection to send noteoff")
                 return
             }
@@ -141,6 +142,19 @@ public class MIDIHelper: ObservableObject{
             print(error)
         }
         keyStates.setStatus(note, status: false)
+    }
+    
+    func sendMIDIEvent(_ midiEvent: MIDIEvent){
+        do{
+            guard let conn = midiManager.managedOutputConnections["modwave module"] else{
+                print("Could not create connection to send MIDIEvent" + " \(midiEvent)")
+                return
+            }
+            try conn.send(event: midiEvent)
+        }
+        catch{
+            print(error)
+        }
     }
    
     private func received(midiEvent: MIDIEvent) {
@@ -167,10 +181,11 @@ public class MIDIHelper: ObservableObject{
             sendMIDIOff(payload.note.number)
         case .cc(let payload):
             print("CC:", payload.controller, payload.value, payload.channel)
-            
-        case .programChange(let payload):
-            print("Program Change:", payload.program, payload.channel)
-            
+            sendMIDIEvent(midiEvent)
+        case .programChange:
+            print("Program Change forwarded.")
+            //print("Program Change:", payload.program, payload.channel)
+            sendMIDIEvent(midiEvent)
         // etc...
             
         default:

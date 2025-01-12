@@ -18,7 +18,7 @@ struct ContentView: View {
     init(_ midiHelper: MIDIHelper) {
         self.midiHelper = midiHelper
         keyStates = midiHelper.keyStates
-      
+       
         
     }
     
@@ -58,6 +58,7 @@ struct ContentView: View {
                     }
                 }
             }
+            .padding(20.0)
             
         }
         
