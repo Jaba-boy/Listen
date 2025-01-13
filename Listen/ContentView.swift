@@ -24,48 +24,71 @@ struct ContentView: View {
     
     
     var body: some View {
-        //self.path(in: rect)
+       
             
-        VStack(spacing: 45){
+        ZStack{
+            Color.clear
+                .cornerRadius(10)
+                .padding(40)
             GroupBox{
-                PickView()
-            }
-            GroupBox{
-                Text("MIDI Scale - Notes State: 0 - 119")
-                
-                Text(keyStates.getOnOffStatusAll())
-            }
-            GroupBox{
-                Text("Notes On")
-                Text(keyStates.getNotesOn())
-                
-            }
-            GroupBox{
-                Text("Chord Detected")
-                Text(chords.getChordName(midiHelper.getArrayNotesOn()))
-                
-            }
-            
-            
-            ZStack{
+                //Color.gray
                 GroupBox{
-                    VStack{
+                    //GroupBox{
+                    //    PickView()
+                    //}
+                    
+                    GroupBox{
                         
-                        PianoView(midiHelper)
-                            .scaleEffect(0.5)
-                        
-                        Button("Panic", action: {midiHelper.clear()})
+                        Text("MIDI Scale - Notes State: 0 - 119").foregroundColor(.red)
+                        GroupBox{
+                            Text(keyStates.getOnOffStatusAll())
+                        }
                     }
+                    .padding(20)
+                    GroupBox{
+                        Text("Notes On").foregroundColor(.red)
+                        Button("Panic", action: {midiHelper.clear()})
+                        GroupBox{
+                            Text(keyStates.getNotesOn())
+                        }
+                    }
+                    .padding(20)
+                    GroupBox{
+                        Text("Chord Detected").foregroundColor(.red)
+                        GroupBox{
+                            Text(chords.getChordName(midiHelper.getArrayNotesOn()))
+                        }
+                    }
+                //}
+                
+                //ZStack{
+                    GroupBox{
+                   //Color.teal
+                        //.cornerRadius(10)
+                        //.padding(2)
+                        //VStack{
+                            
+                        PianoView(midiHelper)
+                            .scaleEffect(0.3)
+                            //.frame(width: 4010)
+                            .frame(width: 1900, height: 300)
+                        //
+                    }
+                    .frame(width: 1800)
+                    .cornerRadius(10)
+                    .padding(20)
                 }
+                //.frame(width: 850)
             }
-            .padding(20.0)
-            
+            .frame(width: 1400)
+            .padding(20)
         }
         
-        .frame(width: 1800,height: 750)
-        .padding()
+        .frame(width: 1900)
+        .padding(40)
+        .cornerRadius(10)
        
     }
         
 }
-
+   

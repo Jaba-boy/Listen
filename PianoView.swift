@@ -710,8 +710,9 @@ struct PianoView: View{
         }
         .coordinateSpace(name: "myCoordinateSpace")
         .frame(width: 4940, height: 400, alignment: .topLeading)
-        .background(Color.gray)
-        .padding()
+        .background(Color.black)
+        .cornerRadius(10)
+        .padding(1)
         
         
         
