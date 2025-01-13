@@ -54,7 +54,7 @@ class KeyboardState: ObservableObject{
     
     public func getNoteName(_ midinum: MIDINumber) ->String{
         
-        var note = midinotes[Int(midinum)]
+        let note = midinotes[Int(midinum)] 
         return "\(note.0)\(note.1)"
             
     }

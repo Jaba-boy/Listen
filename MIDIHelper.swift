@@ -6,31 +6,23 @@
 //
 
 import Foundation
-import MIDIKitIO
+import MIDIKit
 import SwiftUI
 import CoreMIDI
 
 
-public class MIDIHelper: ObservableObject{
+class MIDIHelper{
     
     
-    
-    public let midiManager = MIDIManager(
-        clientName: "Listener",
-        model: "Listener",
-        manufacturer: "S Rowe"
-    )
-    
+    var midiManager: ObservableMIDIManager
     let inputTag = "Listener"
-    @Published var keyStates = KeyboardState()
-    @Published var keyState = Array(repeating: false, count: 120)
-    @Published var chord: Array<Int> = []
+    var keyStates = KeyboardState()
+    var keyState = Array(repeating: false, count: 120)
+    var chord: Array<Int> = []
     var devices = [String]()
     
-    public init() {
-        self.keyState = keyStates.keyState
-        
-        
+    public init(_ midiManager: ObservableMIDIManager) {
+        self.midiManager = midiManager
         
         
         do {

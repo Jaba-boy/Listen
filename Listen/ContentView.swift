@@ -4,28 +4,26 @@
 //
 //  Created by Stephen Rowe on 12/10/24.
 //
-
+import MIDIKit
 import SwiftUI
+
+
 
 struct ContentView: View {
     
-    var chords = Chords()
     var midiHelper: MIDIHelper
+    var chords = Chords()
+    
     @ObservedObject var keyStates: KeyboardState
-    
-    
-    
-    init(_ midiHelper: MIDIHelper) {
+    init(_ midiHelper: MIDIHelper){
         self.midiHelper = midiHelper
-        keyStates = midiHelper.keyStates
-       
-        
+        self.keyStates = midiHelper.keyStates
     }
     
     
+    
     var body: some View {
-       
-            
+      
         ZStack{
             Color.clear
                 .cornerRadius(10)
@@ -41,7 +39,7 @@ struct ContentView: View {
                         
                         Text("MIDI Scale - Notes State: 0 - 119").foregroundColor(.red)
                         GroupBox{
-                            Text(keyStates.getOnOffStatusAll())
+                            Text(midiHelper.keyStates.getOnOffStatusAll())
                         }
                     }
                     .padding(20)
@@ -49,7 +47,7 @@ struct ContentView: View {
                         Text("Notes On").foregroundColor(.red)
                         Button("Panic", action: {midiHelper.clear()})
                         GroupBox{
-                            Text(keyStates.getNotesOn())
+                            Text(midiHelper.keyStates.getNotesOn())
                         }
                     }
                     .padding(20)
