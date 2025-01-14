@@ -30,7 +30,7 @@ struct ContentView: View {
                 .padding(40)
             GroupBox{
                 //Color.gray
-                GroupBox{
+                //GroupBox{
                     //GroupBox{
                     //    PickView()
                     //}
@@ -69,22 +69,22 @@ struct ContentView: View {
                         PianoView(midiHelper)
                             .scaleEffect(0.3)
                             //.frame(width: 4010)
-                            .frame(width: 1900, height: 300)
+                            .frame(width: 1500, height: 170)
                         //
                     }
                     .frame(width: 1800)
-                    .cornerRadius(10)
-                    .padding(20)
-                }
+                    .cornerRadius(20)
+                    .padding(10)
+                //}
                 //.frame(width: 850)
             }
             .frame(width: 1400)
             .padding(20)
         }
         
-        .frame(width: 1900)
-        .padding(40)
-        .cornerRadius(10)
+        .frame(width: 1550)
+        .padding(10)
+        .cornerRadius(20)
        
     }
         
