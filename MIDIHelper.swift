@@ -27,10 +27,9 @@ class MIDIHelper{
         
         do {
             try midiManager.start()
-            let endpoints = midiManager.endpoints.inputs
-            try midiManager.addOutputConnection(to: .inputs(endpoints), tag: "AudioBox USB 96")
-            try midiManager.addOutputConnection(to: .inputs(endpoints), tag: "modwave module")
-            try midiManager.addInputConnection(to: .allOutputs, tag: inputTag,
+            
+            try midiManager.addOutputConnection(to: .allInputs, tag: "modwave module")
+            try midiManager.addInputConnection(to: .allOutputs, tag: "Alesis Recital Pro ",
                                                receiver: .events { [weak self] events, timeStamp, source in
                 // Note: this handler will be called on a background thread so be
                 // sure to call anything that may result in UI updates on the main thread
@@ -97,11 +96,10 @@ class MIDIHelper{
     func toggleNote(_ note: UInt7){
         if keyStates.getStatus(note){
             sendMIDIOff(note)
-            //keyStates.setStatus(note, status: false)
             
         } else {
             sendMIDIOn(note)
-            //keyStates.setStatus(note, status: true)
+            
         }
     }
     public func getNoteState(_ note: UInt7) -> Bool{
@@ -110,7 +108,7 @@ class MIDIHelper{
     
     func sendMIDIOn(_ note: UInt7) -> Void{
         do{
-            guard let conn = midiManager.managedOutputConnections["AudioBox USB 96"] else{
+            guard let conn = midiManager.managedOutputConnections["modwave module"] else{
                 print("Could connect to a managedOutputConnection")
                 return
             }
@@ -124,7 +122,7 @@ class MIDIHelper{
     
     func sendMIDIOff(_ note: UInt7) -> Void{
         do{
-            guard let conn = midiManager.managedOutputConnections["AudioBox USB 96"] else{
+            guard let conn = midiManager.managedOutputConnections["modwave module"] else{
                 print("Could not create connection to send noteoff")
                 return
             }

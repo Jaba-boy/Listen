@@ -58,26 +58,63 @@ struct Chords{
     
     init () {
         
-        var octave = 24
-        for _ in 0..<8{
-            for i in 0..<12{
-                allChords.append(Chord(name: notesDef[i%12] + " major", notes: [0+i+octave,4+i+octave,7+i+octave]))
-                allChords.append(Chord(name: notesDef[i%12] + " major second inversion", notes: [4+i+octave,7+i+octave,12+i+octave]))
-                allChords.append(Chord(name: notesDef[i%12] + " major third inversion", notes: [7+i+octave,12+i+octave,16+i+octave]))
+        var octave = 0
+        for _ in 0..<9{
+            for i in 0..<13{
+                // Major Triads & Inversion
+                allChords.append(Chord(name: notesDef[i%12] + "M", notes: [0+i+octave,4+i+octave,7+i+octave]))
+                allChords.append(Chord(name: notesDef[i%12] + "M/\(scale[(i%12) + 4])" , notes: [4+i+octave,7+i+octave,12+i+octave]))
+                allChords.append(Chord(name: notesDef[i%12] + "M/\(scale[(i%12) + 7])", notes: [7+i+octave,12+i+octave,16+i+octave]))
                 
-                allChords.append(Chord(name: notesDef[i%12] + " minor", notes: [0+i+octave,3+i+octave,7+i+octave]))
-                allChords.append(Chord(name: notesDef[i%12] + " minor second inversion", notes: [3+i+octave,7+i+octave,12+i+octave]))
-                allChords.append(Chord(name: notesDef[i%12] + " minor third inversion", notes: [7+i+octave,12+i+octave,15+i+octave]))
+                // Augmented Major Triads
+                allChords.append(Chord(name: notesDef[i%12] + "aug", notes: [0+i+octave,4+i+octave,8+i+octave]))
+                allChords.append(Chord(name: notesDef[i%12] + "aug/\(scale[(i%12) + 4])" , notes: [4+i+octave,8+i+octave,12+i+octave]))
+                allChords.append(Chord(name: notesDef[i%12] + "aug/\(scale[(i%12) + 8])", notes: [8+i+octave,12+i+octave,16+i+octave]))
                 
-                allChords.append(Chord(name: notesDef[i%12] + " dominant 7th", notes: [0+i+octave,4+i+octave,7+i+octave,10+i+octave]))
-                allChords.append(Chord(name: notesDef[i%12] + " dominant 7th second inversion", notes: [4+i+octave,7+i+octave,10+i+octave,12+i+octave]))
-                allChords.append(Chord(name: notesDef[i%12] + " dominant 7th third inversion", notes: [7+i+octave,10+i+octave,12+i+octave,16+i+octave]))
-                allChords.append(Chord(name: notesDef[i%12] + " dominant 7th fourth inversion", notes: [10+i+octave,12+i+octave,16+i+octave,19+i+octave]))
                 
-                allChords.append( Chord(name: notesDef[i%12] + " natural 7th",  notes: [0+i+octave,4+i+octave,7+i+octave,11+i+octave]))
-                allChords.append( Chord(name: notesDef[i%12] + " natural 7th second inversion",  notes: [4+i+octave,7+i+octave,11+i+octave,12+i+octave]))
-                allChords.append( Chord(name: notesDef[i%12] + " natural 7th third inversion",  notes: [7+i+octave,11+i+octave,12+i+octave,16+i+octave]))
-                allChords.append( Chord(name: notesDef[i%12] + " natural 7th fourth inversion",  notes: [11+i+octave,12+i+octave,16+i+octave,19+i+octave]))
+                
+                //Minor Triads & Inversions
+                allChords.append(Chord(name: notesDef[i%12] + "m", notes: [0+i+octave,3+i+octave,7+i+octave]))
+                allChords.append(Chord(name: notesDef[i%12] + "m/\(scale[(i%12) + 3])", notes: [3+i+octave,7+i+octave,12+i+octave]))
+                allChords.append(Chord(name: notesDef[i%12] + "m/\(scale[(i%12) + 7])", notes: [7+i+octave,12+i+octave,15+i+octave]))
+                
+                // Minor Diminished & Inversions
+                allChords.append(Chord(name: notesDef[i%12] + "º", notes: [0+i+octave,3+i+octave,6+i+octave]))
+                allChords.append(Chord(name: notesDef[i%12] + "º/\(scale[(i%12) + 3])" , notes: [3+i+octave,6+i+octave,12+i+octave]))
+                allChords.append(Chord(name: notesDef[i%12] + "º/\(scale[(i%12) + 6])", notes: [6+i+octave,12+i+octave,15+i+octave]))
+                
+                // Major Dominant 7th (11th key)
+                allChords.append(Chord(name: notesDef[i%12] + "7", notes: [0+i+octave,4+i+octave,7+i+octave,10+i+octave]))
+                allChords.append(Chord(name: notesDef[i%12] + "7/\(scale[(i%12) + 4])", notes: [4+i+octave,7+i+octave,10+i+octave,12+i+octave]))
+                allChords.append(Chord(name: notesDef[i%12] + "7/\(scale[(i%12) + 7])", notes: [7+i+octave,10+i+octave,12+i+octave,16+i+octave]))
+                allChords.append(Chord(name: notesDef[i%12] + "7/\(scale[(i%12) + 10])", notes: [10+i+octave,12+i+octave,16+i+octave,19+i+octave]))
+                
+                // Major 7th (12th key)
+                allChords.append( Chord(name: notesDef[i%12] + "M7",  notes: [0+i+octave,4+i+octave,7+i+octave,11+i+octave]))
+                allChords.append( Chord(name: notesDef[i%12] + "M7/\(scale[(i%12) + 4])",  notes: [4+i+octave,7+i+octave,11+i+octave,12+i+octave]))
+                allChords.append( Chord(name: notesDef[i%12] + "M7/\(scale[(i%12) + 7])",  notes: [7+i+octave,11+i+octave,12+i+octave,16+i+octave]))
+                allChords.append( Chord(name: notesDef[i%12] + "M7/\(scale[(i%12) + 11])",  notes: [11+i+octave,12+i+octave,16+i+octave,19+i+octave]))
+                
+                // Minor 7th (11th key)
+                allChords.append(Chord(name: notesDef[i%12] + "m7", notes: [0+i+octave,3+i+octave,7+i+octave,10+i+octave]))
+                allChords.append(Chord(name: notesDef[i%12] + "m7/\(scale[(i%12) + 3])", notes: [3+i+octave,7+i+octave,10+i+octave,12+i+octave]))
+                allChords.append(Chord(name: notesDef[i%12] + "m7/\(scale[(i%12) + 7])", notes: [7+i+octave,10+i+octave,12+i+octave,15+i+octave]))
+                allChords.append(Chord(name: notesDef[i%12] + "m7/\(scale[(i%12) + 10])", notes: [10+i+octave,12+i+octave,15+i+octave,19+i+octave]))
+                
+                /* Until I can figure it out*/
+                /*
+                // Half Diminished 7th
+                allChords.append(Chord(name: notesDef[i%12] + "ø7", notes: [0+i+octave,3+i+octave,6+i+octave,10+i+octave]))
+                allChords.append(Chord(name: notesDef[i%12] + "ø7/\(scale[(i%12) + 3])", notes: [3+i+octave,6+i+octave,10+i+octave,12+i+octave]))
+                allChords.append(Chord(name: notesDef[i%12] + "ø7/\(scale[(i%12) + 6])", notes: [6+i+octave,10+i+octave,12+i+octave,15+i+octave]))
+                allChords.append(Chord(name: notesDef[i%12] + "ø7/\(scale[(i%12) + 10])", notes: [10+i+octave,12+i+octave,15+i+octave,18+i+octave]))
+                
+                // Full Diminished 7th
+                allChords.append(Chord(name: notesDef[i%12] + "º7", notes: [0+i+octave,3+i+octave,6+i+octave,9+i+octave]))
+                allChords.append(Chord(name: notesDef[i%12] + "º7/\(scale[(i%12) + 3])", notes: [3+i+octave,6+i+octave,9+i+octave,12+i+octave]))
+                allChords.append(Chord(name: notesDef[i%12] + "º7/\(scale[(i%12) + 6])", notes: [6+i+octave,9+i+octave,12+i+octave,15+i+octave]))
+                allChords.append(Chord(name: notesDef[i%12] + "º7/\(scale[(i%12) + 9])", notes: [9+i+octave,12+i+octave,15+i+octave,18+i+octave]))
+                 */
             }
             octave += 12
         }/*

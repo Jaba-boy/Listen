@@ -53,10 +53,13 @@ class KeyboardState: ObservableObject{
     }
     
     public func getNoteName(_ midinum: MIDINumber) ->String{
-        
-        let note = midinotes[Int(midinum)] 
-        return "\(note.0)\(note.1)"
-            
+        if midinum >= 0 && midinum < 120{
+            let note = midinotes[Int(midinum)]
+            return "\(note.0)\(note.1)"
+        }else{
+            return "Midi Number out of rang: \(midinum)"
+        }
+        //return ""
     }
     
     public func getNotesOn() -> String{
@@ -104,7 +107,12 @@ class KeyboardState: ObservableObject{
             if debugOut {
                 print("Key \(midinum) set to \(status)")
             }
-            keyState[Int(midinum)] = status
+            if midinum < 120{
+                keyState[Int(midinum)] = status
+            }
+            else{
+                print("MIDI Number \(midinum) out of range")
+            }
         }
     }
     
