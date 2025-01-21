@@ -1,23 +1,24 @@
 {
+  "originHash" : "612c33d8ea3bbac6bbb8a63b3aa0cc8c997aebb2efaab8fce6a2455e84ccbb5e",
   "pins" : [
+    {
+      "identity" : "midikit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://www.github.com/orchetect/MIDIKit",
+      "state" : {
+        "revision" : "6902607ec98a4b8b54cac6d2a4d89fd860284819",
+        "version" : "0.10.1"
+      }
+    },
     {
       "identity" : "timecodekit",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/orchetect/TimecodeKit",
       "state" : {
-        "revision" : "01006cd3d0555b4a38deea95d8f3c5c07c1e099b",
-        "version" : "2.2.0"
-      }
-    },
-    {
-      "identity" : "xctestutils",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/orchetect/XCTestUtils",
-      "state" : {
-        "revision" : "1b6d1213403de0a729817dfb4e44549dec9243f2",
-        "version" : "1.1.2"
+        "revision" : "1014b5723a7eaa93eeb2ea2f52dfd9ea6eb6be0d",
+        "version" : "2.3.3"
       }
     }
   ],
-  "version" : 2
+  "version" : 3
 }
