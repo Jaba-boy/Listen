@@ -184,3 +184,28 @@ class MIDIHelper{
     }
 }
 
+extension MIDIHelper {
+    enum Tags {
+        static let midiIn = "SelectedInputConnection"
+        static let midiOut = "SelectedOutputConnection"
+        
+        static let midiTestIn1 = "TestIn1"
+        static let midiTestIn2 = "TestIn2"
+        static let midiTestOut1 = "TestOut1"
+        static let midiTestOut2 = "TestOut2"
+    }
+    
+    enum PrefKeys {
+        static let midiInID = "SelectedMIDIInID"
+        static let midiInDisplayName = "SelectedMIDIInDisplayName"
+        
+        static let midiOutID = "SelectedMIDIOutID"
+        static let midiOutDisplayName = "SelectedMIDIOutDisplayName"
+    }
+    
+    enum Defaults {
+        static let selectedDisplayName = "None"
+    }
+}
+
+

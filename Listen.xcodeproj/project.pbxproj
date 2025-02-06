@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		881FA4CC2D54F0810052745F /* PickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 881FA4CB2D54F0810052745F /* PickerView.swift */; };
 		8858B73F2D20B13E000A7946 /* ScrollRealTimeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8858B73E2D20B13E000A7946 /* ScrollRealTimeView.swift */; };
 		885D692C2D1F729400C0D4EF /* ListenApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885D692B2D1F729400C0D4EF /* ListenApp.swift */; };
 		885D692E2D1F729400C0D4EF /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885D692D2D1F729400C0D4EF /* ContentView.swift */; };
@@ -22,6 +23,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		881FA4CB2D54F0810052745F /* PickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickerView.swift; sourceTree = "<group>"; };
 		8858B73E2D20B13E000A7946 /* ScrollRealTimeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrollRealTimeView.swift; sourceTree = "<group>"; };
 		885D69282D1F729400C0D4EF /* Listen.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Listen.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		885D692B2D1F729400C0D4EF /* ListenApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListenApp.swift; sourceTree = "<group>"; };
@@ -53,6 +55,7 @@
 		885D691F2D1F729400C0D4EF = {
 			isa = PBXGroup;
 			children = (
+				881FA4CB2D54F0810052745F /* PickerView.swift */,
 				88791ACB2D29B10200C772A9 /* PickView.swift */,
 				885D693F2D1F73AF00C0D4EF /* Chords.swift */,
 				885D693C2D1F73AF00C0D4EF /* KeybooardState.swift */,
@@ -191,6 +194,7 @@
 				885D69422D1F73AF00C0D4EF /* MIDIHelper.swift in Sources */,
 				8858B73F2D20B13E000A7946 /* ScrollRealTimeView.swift in Sources */,
 				88E32A332D2AA8BE0035B84B /* ArrayExtensions.swift in Sources */,
+				881FA4CC2D54F0810052745F /* PickerView.swift in Sources */,
 				885D692C2D1F729400C0D4EF /* ListenApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -28,7 +28,7 @@ struct ContentView: View {
     
     
     var body: some View {
-        GroupBox{
+        /*GroupBox{
             List(midiManager.devices.devices) { device in
                 Text(device.name)
             }
@@ -38,6 +38,9 @@ struct ContentView: View {
             List(midiManager.endpoints.outputs) { output in
                 Text(output.name)
             }
+        }*/
+        HStack{
+            PickerView()
         }
         VStack{
             Color.gray

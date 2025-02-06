@@ -1,0 +1,195 @@
+//
+//  PickerView.swift
+//  Listen
+//
+//  Created by Stephen Rowe on 2/6/25.
+//
+
+//
+//  PickersExampleView.swift
+//  MIDIKit • https://github.com/orchetect/MIDIKit
+//  © 2021-2023 Steffan Andrews • Licensed under MIT License
+//
+
+import MIDIKitIO
+import MIDIKitUI
+import SwiftUI
+
+/// Allow use with `@AppStorage` by conforming to a supported `RawRepresentable` type.
+extension MIDIIdentifier: RawRepresentable {
+    public typealias RawValue = Int
+    
+    public init?(rawValue: RawValue) {
+        self = Self(rawValue)
+    }
+    
+    public var rawValue: RawValue {
+        Int(self)
+    }
+}
+
+struct PickerView: View {
+    @AppStorage(MIDIHelper.PrefKeys.midiInID) private var midiInput: MIDIIdentifier?
+    @AppStorage(MIDIHelper.PrefKeys.midiInDisplayName) private var midiInputName: String?
+    @AppStorage(MIDIHelper.PrefKeys.midiOutID) private var midiOutput: MIDIIdentifier?
+    @AppStorage(MIDIHelper.PrefKeys.midiOutDisplayName) private var midiOutputName: String?
+    
+    @State private var pickerStyle: PickerStyleSelection = .automatic
+    @State private var hideCreated: Bool = false
+    @State private var showIcons: Bool = true
+    @State private var singleColumn: Bool = true
+    
+    var body: some View {
+        viewLayout
+        
+        Spacer()
+        
+        VStack {
+            Toggle("Hide Created", isOn: $hideCreated)
+            
+            #if os(iOS)
+            if UIDevice.current.userInterfaceIdiom == .pad {
+                Toggle("Single Column", isOn: $singleColumn)
+            }
+            #endif
+            
+            Toggle("Show Icons", isOn: $showIcons)
+        }
+        .toggleStyle(.switch)
+        .frame(width: 200)
+        
+        Picker("Picker Style", selection: $pickerStyle) {
+            ForEach(PickerStyleSelection.allCases) {
+                Text($0.name).tag($0)
+            }
+        }
+        .pickerStyle(.segmented)
+        .padding()
+        .frame(maxWidth: 400)
+        
+        Text("Inputs and Outputs pickers allowing for a single selection or 'None'.")
+    }
+    
+    @ViewBuilder
+    private var viewLayout: some View {
+        #if os(iOS)
+        if singleColumn {
+            iPhoneView
+        } else {
+            standardView
+        }
+        #else
+        standardView
+        #endif
+    }
+    
+    private var iPhoneView: some View {
+        VStack {
+            Form {
+                Section("Input") {
+                    if pickerStyle == .inline {
+                        inputsList
+                            .labelsHidden()
+                    } else {
+                        inputsList
+                    }
+                }
+                Section("Output") {
+                    if pickerStyle == .inline {
+                        outputsList
+                            .labelsHidden()
+                    } else {
+                        outputsList
+                    }
+                }
+            }
+        }
+    }
+    
+    private var standardView: some View {
+        HStack(alignment: .top, spacing: 20) {
+            HStack {
+                VStack(alignment: .leading) {
+                    Text("Input").font(.title)
+                    inputsList
+                }
+                Spacer()
+            }
+            
+            HStack {
+                VStack(alignment: .leading) {
+                    Text("Output").font(.title)
+                    outputsList
+                }
+                Spacer()
+            }
+        }
+        .padding()
+    }
+    
+    private var inputsList: some View {
+        MIDIInputsPicker(
+            title: "Input",
+            selectionID: $midiInput,
+            selectionDisplayName: $midiInputName,
+            showIcons: showIcons,
+            hideOwned: hideCreated
+        )
+        // note: supply a non-nil tag to auto-update an output connection in MIDIManager
+        .updatingOutputConnection(withTag: nil)
+        .pickerStyle(selection: pickerStyle)
+    }
+    
+    private var outputsList: some View {
+        MIDIOutputsPicker(
+            title: "Output",
+            selectionID: $midiOutput,
+            selectionDisplayName: $midiOutputName,
+            showIcons: showIcons,
+            hideOwned: hideCreated
+        )
+        // note: supply a non-nil tag to auto-update an input connection in MIDIManager
+        .updatingInputConnection(withTag: nil)
+        .pickerStyle(selection: pickerStyle)
+    }
+}
+
+extension View {
+    @ViewBuilder
+    fileprivate func pickerStyle(selection: PickerStyleSelection) -> some View {
+        switch selection {
+        case .automatic:
+            pickerStyle(.automatic)
+        case .inline:
+            pickerStyle(.inline)
+        case .menu:
+            pickerStyle(.menu)
+        #if os(macOS)
+        case .radioGroup:
+            pickerStyle(.radioGroup)
+        #endif
+        }
+    }
+}
+
+private enum PickerStyleSelection: String, Identifiable, CaseIterable {
+    case automatic = "Automatic"
+    case inline = "Inline"
+    case menu = "Menu"
+    #if os(macOS)
+    case radioGroup = "Radio Group"
+    #endif
+    
+    var id: RawValue { rawValue }
+    var name: String { id }
+}
+
+extension PickerStyle {
+    fileprivate static var selectionOptions: [any PickerStyle] {
+        #if os(macOS)
+        [.automatic, .inline, .menu, .radioGroup]
+        #else
+        [.automatic, .inline, .menu]
+        #endif
+    }
+}
