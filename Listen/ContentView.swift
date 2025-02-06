@@ -8,38 +8,49 @@ import MIDIKit
 import SwiftUI
 
 
-
 struct ContentView: View {
-    
+   //private var midiManager: ObservableMIDIManager
+    private var midiManager: MIDIManager
+    @ObservedObject var keyStates: KeyboardState
     var midiHelper: MIDIHelper
     var chords = Chords()
     
-    @ObservedObject var keyStates: KeyboardState
     init(_ midiHelper: MIDIHelper){
+        self.midiManager = midiHelper.midiManager
         self.midiHelper = midiHelper
         self.keyStates = midiHelper.keyStates
+        
+            
     }
+        
+        
     
     
     
     var body: some View {
-      
-        ZStack{
-            Color.clear
+        GroupBox{
+            List(midiManager.devices.devices) { device in
+                Text(device.name)
+            }
+            List(midiManager.endpoints.inputs) { input in
+                Text(input.name)
+            }
+            List(midiManager.endpoints.outputs) { output in
+                Text(output.name)
+            }
+        }
+        VStack{
+            Color.gray
                 .cornerRadius(10)
-                .padding(40)
+                .padding()
+            
             GroupBox{
-                //Color.gray
-                //GroupBox{
-                    //GroupBox{
-                    //    PickView()
-                    //}
-                    
+                
                     GroupBox{
                         
                         Text("MIDI Scale - Notes State: 0 - 119").foregroundColor(.red)
                         GroupBox{
-                            Text(midiHelper.keyStates.getOnOffStatusAll())
+                            Text(keyStates.getOnOffStatusAll())
                         }
                     }
                     .padding(20)
@@ -47,7 +58,7 @@ struct ContentView: View {
                         Text("Notes On").foregroundColor(.red)
                         Button("Panic", action: {midiHelper.clear()})
                         GroupBox{
-                            Text(midiHelper.keyStates.getNotesOn())
+                            Text(keyStates.getNotesOn())
                         }
                     }
                     .padding(20)

@@ -15,9 +15,9 @@ import SwiftUI
 struct ListenApp: App {
    
     
-    @ObservedObject var midiManager = ObservableMIDIManager(
-        clientName: "Listener",
-        model: "Listener",
+    @State var midiManager = ObservableMIDIManager(
+        clientName: "Listen",
+        model: "Listen",
         manufacturer: "S Rowe"
     )
     
