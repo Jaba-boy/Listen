@@ -16,28 +16,39 @@ import SwiftUI
 
 class KeyboardState: ObservableObject{
     
-    @Published var keyState: MIDIStateArray = Array(repeating: false, count: 120)
-    //@Published var stateMiddleC: Bool = false
+    
+    public var keyState: MIDIStateArray
+    var arrayOnOff: String = ""
     var midinotes: Array<(String,Int)> = []
+    
+    
+    
     init(){
-        
+        keyState = Array(repeating: false, count: 120)
         var runningCount = 0
         let notes = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"]
+        
         for octave in -2..<8{
             for index in 0..<12 {
-                //midinotes[runningCount + index] = (scale[index],octave)
+                
                 midinotes.append((notes[index],octave))
+                
             }
             
             runningCount += 12
+            
         }
-        //stateMiddleC = keyState[60]
+        
+        
     }
     
     public var debugOut = false
     
-    
-   
+    var notesStateString: String {
+            get {
+                return getOnOffStatusAll()
+            }
+        }
     
     
     public func getStatus(_ midinum: MIDINumber) -> Bool{

@@ -46,10 +46,10 @@
             filePath = "KeybooardState.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "66"
-            endingLineNumber = "66"
-            landmarkName = "KeyboardState"
-            landmarkType = "3">
+            startingLineNumber = "77"
+            endingLineNumber = "77"
+            landmarkName = "getNoteName(_:)"
+            landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -62,87 +62,24 @@
             filePath = "KeybooardState.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "68"
-            endingLineNumber = "68"
-            landmarkName = "getNotesOn()"
+            startingLineNumber = "79"
+            endingLineNumber = "79"
+            landmarkName = "getNoteName(_:)"
             landmarkType = "7">
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
-            uuid = "1611314A-7CB2-44D2-A8F0-AEA2F03B9225"
-            shouldBeEnabled = "No"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "MIDIHelper.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "31"
-            endingLineNumber = "31"
-            landmarkName = "init(_:)"
-            landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "1611314A-7CB2-44D2-A8F0-AEA2F03B9225 - afbea20e63a26219"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "Listen.MIDIHelper.init(MIDIKitIO.ObservableMIDIManager) -&gt; Listen.MIDIHelper"
-                  moduleName = "Listen"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/stephenrowe/Documents/GitHub/Listen/MIDIHelper.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "38"
-                  endingLineNumber = "38"
-                  offsetFromSymbolStart = "813">
-               </Location>
-               <Location
-                  uuid = "1611314A-7CB2-44D2-A8F0-AEA2F03B9225 - afbea20e63a26101"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "Listen.MIDIHelper.init(MIDIKitIO.ObservableMIDIManager) -&gt; Listen.MIDIHelper"
-                  moduleName = "Listen"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/stephenrowe/Documents/GitHub/Listen/MIDIHelper.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "30"
-                  endingLineNumber = "30"
-                  offsetFromSymbolStart = "351">
-               </Location>
-               <Location
-                  uuid = "1611314A-7CB2-44D2-A8F0-AEA2F03B9225 - afbea20e63a262e0"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "Listen.MIDIHelper.init(MIDIKitIO.ObservableMIDIManager) -&gt; Listen.MIDIHelper"
-                  moduleName = "Listen"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/stephenrowe/Documents/GitHub/Listen/MIDIHelper.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "31"
-                  endingLineNumber = "31"
-                  offsetFromSymbolStart = "340">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
             uuid = "35A7B42F-137B-413A-98DD-B57EFF4164D2"
-            shouldBeEnabled = "Yes"
+            shouldBeEnabled = "No"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
             filePath = "MIDIHelper.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "111"
-            endingLineNumber = "111"
+            startingLineNumber = "139"
+            endingLineNumber = "139"
             landmarkName = "sendMIDIOn(_:)"
             landmarkType = "7">
             <Locations>
@@ -191,6 +128,21 @@
                   endingLineNumber = "111"
                   offsetFromSymbolStart = "89">
                </Location>
+               <Location
+                  uuid = "35A7B42F-137B-413A-98DD-B57EFF4164D2 - d190733d6e1fbcd5"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Listen.MIDIHelper.sendMIDIOn(MIDIKitCore.UInt7) -&gt; ()"
+                  moduleName = "Listen"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/stephenrowe/Documents/GitHub/Listen/MIDIHelper.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "135"
+                  endingLineNumber = "135"
+                  offsetFromSymbolStart = "89">
+               </Location>
             </Locations>
          </BreakpointContent>
       </BreakpointProxy>
@@ -198,7 +150,7 @@
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
             uuid = "759E41EE-532D-4499-A608-C6FE3527B480"
-            shouldBeEnabled = "Yes"
+            shouldBeEnabled = "No"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
             filePath = "Chords.swift"
@@ -208,6 +160,226 @@
             endingLineNumber = "113"
             landmarkName = "init()"
             landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "ABD88AC2-61A4-4E1A-9973-D224416C546F"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "MIDIHelper.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "179"
+            endingLineNumber = "179"
+            landmarkName = "received(midiEvent:)"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "D8A1D81F-03A0-4E38-8A70-E9ADC0F16830"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "MIDIHelper.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "62"
+            endingLineNumber = "62"
+            landmarkName = "setup(midiManager:)"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "9EAA4E0F-B234-47E6-9CD0-62351DD0A9FE"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "MIDIHelper.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "60"
+            endingLineNumber = "60"
+            landmarkName = "setup(midiManager:)"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "B4A45986-F0C5-47DC-8FE7-9A7C1765A9D2"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "Listen/ContentView.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "52"
+            endingLineNumber = "52"
+            landmarkName = "body"
+            landmarkType = "24">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "46207A6F-156F-44BE-879A-D35835A5916B"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "Listen/ContentView.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "53"
+            endingLineNumber = "53"
+            landmarkName = "body"
+            landmarkType = "24">
+            <Locations>
+               <Location
+                  uuid = "46207A6F-156F-44BE-879A-D35835A5916B - 8ca440cf8895ea"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "closure #1 () -&gt; SwiftUI.TupleView&lt;(SwiftUI.Text, SwiftUI.Text)&gt; in closure #2 () -&gt; SwiftUI.GroupBox&lt;SwiftUI.EmptyView, SwiftUI.TupleView&lt;(SwiftUI.Text, SwiftUI.Text)&gt;&gt; in Listen.ContentView.body.getter : some"
+                  moduleName = "Listen"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/stephenrowe/Documents/GitHub/Listen/Listen/ContentView.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "51"
+                  endingLineNumber = "51"
+                  offsetFromSymbolStart = "925">
+               </Location>
+               <Location
+                  uuid = "46207A6F-156F-44BE-879A-D35835A5916B - 8ca440cf8895ea"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "closure #1 () -&gt; SwiftUI.TupleView&lt;(SwiftUI.Text, SwiftUI.Text)&gt; in closure #2 () -&gt; SwiftUI.GroupBox&lt;SwiftUI.EmptyView, SwiftUI.TupleView&lt;(SwiftUI.Text, SwiftUI.Text)&gt;&gt; in Listen.ContentView.body.getter : some"
+                  moduleName = "Listen"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/stephenrowe/Documents/GitHub/Listen/Listen/ContentView.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "51"
+                  endingLineNumber = "51"
+                  offsetFromSymbolStart = "1008">
+               </Location>
+               <Location
+                  uuid = "46207A6F-156F-44BE-879A-D35835A5916B - 8ca440cf88956e"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "closure #1 () -&gt; SwiftUI.TupleView&lt;(SwiftUI.Text, SwiftUI.Text)&gt; in closure #2 () -&gt; SwiftUI.GroupBox&lt;SwiftUI.EmptyView, SwiftUI.TupleView&lt;(SwiftUI.Text, SwiftUI.Text)&gt;&gt; in Listen.ContentView.body.getter : some"
+                  moduleName = "Listen"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/stephenrowe/Documents/GitHub/Listen/Listen/ContentView.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "55"
+                  endingLineNumber = "55"
+                  offsetFromSymbolStart = "1208">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "6BBDFA41-8FAB-41B7-8DB2-3E7FAF4EF669"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "Listen/ListenApp.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "25"
+            endingLineNumber = "25"
+            landmarkName = "midiInSelectedID"
+            landmarkType = "24">
+            <Locations>
+               <Location
+                  uuid = "6BBDFA41-8FAB-41B7-8DB2-3E7FAF4EF669 - 83423486bc951559"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Listen.ListenApp.midiInSelectedID.getter : Swift.Optional&lt;Swift.Int32&gt;"
+                  moduleName = "Listen"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/stephenrowe/Documents/GitHub/Listen/Listen/ListenApp.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "25"
+                  endingLineNumber = "25"
+                  offsetFromSymbolStart = "77">
+               </Location>
+               <Location
+                  uuid = "6BBDFA41-8FAB-41B7-8DB2-3E7FAF4EF669 - 52cf10aa5d247245"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Listen.ListenApp.midiInSelectedID.setter : Swift.Optional&lt;Swift.Int32&gt;"
+                  moduleName = "Listen"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/stephenrowe/Documents/GitHub/Listen/Listen/ListenApp.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "25"
+                  endingLineNumber = "25"
+                  offsetFromSymbolStart = "110">
+               </Location>
+               <Location
+                  uuid = "6BBDFA41-8FAB-41B7-8DB2-3E7FAF4EF669 - 19f025b91879b314"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Listen.ListenApp.midiInSelectedID.modify : Swift.Optional&lt;Swift.Int32&gt;"
+                  moduleName = "Listen"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/stephenrowe/Documents/GitHub/Listen/Listen/ListenApp.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "25"
+                  endingLineNumber = "25"
+                  offsetFromSymbolStart = "0">
+               </Location>
+               <Location
+                  uuid = "6BBDFA41-8FAB-41B7-8DB2-3E7FAF4EF669 - 91dcf9efc439b712"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Listen.ListenApp.midiInSelectedID.modify : Swift.Optional&lt;Swift.Int32&gt; with unmangled suffix &quot;.resume.0&quot;"
+                  moduleName = "Listen"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/stephenrowe/Documents/GitHub/Listen/Listen/ListenApp.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "25"
+                  endingLineNumber = "25"
+                  offsetFromSymbolStart = "23">
+               </Location>
+               <Location
+                  uuid = "6BBDFA41-8FAB-41B7-8DB2-3E7FAF4EF669 - 77d3dccb547fe49d"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Listen.ListenApp.$midiInSelectedID.getter : SwiftUI.Binding&lt;Swift.Optional&lt;Swift.Int32&gt;&gt;"
+                  moduleName = "Listen"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/stephenrowe/Documents/GitHub/Listen/Listen/ListenApp.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "25"
+                  endingLineNumber = "25"
+                  offsetFromSymbolStart = "93">
+               </Location>
+            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
    </Breakpoints>

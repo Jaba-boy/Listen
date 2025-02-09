@@ -8,42 +8,70 @@
 import Foundation
 import MIDIKit
 import SwiftUI
+
 import CoreMIDI
 
 
-class MIDIHelper{
+class MIDIHelper: ObservableObject{
     
     
-    var midiManager: ObservableMIDIManager
-    let inputTag = "Listener"
+    //var midiManager: ObservableMIDIManager?
+    let inputTag = "Listen"
+    @Published
     var keyStates = KeyboardState()
-    var keyState = Array(repeating: false, count: 120)
+    //var keyState = Array(repeating: false, count: 120)
+    @Published
     var chord: Array<Int> = []
     var devices = [String]()
     
-    public init(_ midiManager: ObservableMIDIManager) {
+    weak var midiManager: ObservableMIDIManager?
+    
+    @Published
+    public private(set) var receivedEvents: [MIDIEvent] = []
+    
+    @Published
+    public var filterActiveSensingAndClock = false
+    
+    public init() { }
+    
+    public func setup(midiManager: ObservableMIDIManager) {
         self.midiManager = midiManager
         
+        // update a local `@Published` property in response to when
+        // MIDI devices/endpoints change in system
+        midiManager.notificationHandler = { [weak self] notif, _ in
+            switch notif {
+            case .added, .removed, .propertyChanged:
+                self?.updateVirtualsExist()
+            default:
+                break
+            }
+            print("Notification Handler Called")
+        }
         
         do {
+            print("Starting MIDI services.")
             try midiManager.start()
-            
-            try midiManager.addOutputConnection(to: .allInputs, tag: "modwave module")
-            try midiManager.addInputConnection(to: .allOutputs, tag: inputTag,
-                                               receiver: .events { [weak self] events, timeStamp, source in
-                // Note: this handler will be called on a background thread so be
-                // sure to call anything that may result in UI updates on the main thread
-                DispatchQueue.main.async {
-                    events.forEach { self?.received(midiEvent: $0) }
-                }
-            }
-            )
-            } catch {
-                print("MIDI Setup Error:", error)
+        } catch {
+            print("Error starting MIDI services:", error.localizedDescription)
         }
-        devices = getMIDIDeviceList()
-        print(devices)
-        connectTo("modwave module")
+        
+        do {
+            try midiManager.addInputConnection(
+                to: .allOutputs,
+                tag: Tags.midiIn,
+                receiver: .events { [weak self] events, timeStamp, source in
+                    self?.received(midiEvent: events)
+                }
+            )
+            
+            try midiManager.addOutputConnection(
+                to: .allInputs,
+                tag: Tags.midiOut
+            )
+        } catch {
+            print("Error creating MIDI connections:", error.localizedDescription)
+        }
     }
     
     public func connectTo(_ to: String){
@@ -108,7 +136,7 @@ class MIDIHelper{
     
     func sendMIDIOn(_ note: UInt7) -> Void{
         do{
-            guard let conn = midiManager.managedOutputConnections["modwave module"] else{
+            guard let conn = midiManager?.managedOutputConnections["modwave module"] else{
                 print("Could connect to a managedOutputConnection")
                 return
             }
@@ -122,7 +150,7 @@ class MIDIHelper{
     
     func sendMIDIOff(_ note: UInt7) -> Void{
         do{
-            guard let conn = midiManager.managedOutputConnections["modwave module"] else{
+            guard let conn = midiManager?.managedOutputConnections["modwave module"] else{
                 print("Could not create connection to send noteoff")
                 return
             }
@@ -136,7 +164,7 @@ class MIDIHelper{
     
     func sendMIDIEvent(_ midiEvent: MIDIEvent){
         do{
-            guard let conn = midiManager.managedOutputConnections["modwave module"] else{
+            guard let conn = midiManager?.managedOutputConnections["modwave module"] else{
                 print("Could not create connection to send MIDIEvent" + " \(midiEvent)")
                 return
             }
@@ -147,47 +175,142 @@ class MIDIHelper{
         }
     }
    
-    private func received(midiEvent: MIDIEvent) {
-        
-        switch midiEvent {
+    private func received(midiEvent: [MIDIEvent])  {
+        for event in midiEvent {
             
-        case .noteOn(let payload):
-            print("\nNote On:", payload.note, payload.velocity, payload.channel)
-            //print("Check status \(keyStates.getStatus(payload.note.number))")
-            keyStates.setStatus(payload.note.number, status: true)
-            //print("Check status \(keyStates.getStatus(payload.note.number))")
-            //print(keyStates.getOnOffStatusAll())
-            print(keyStates.getStatusString(payload.note.number))
-            updateChord()
-            sendMIDIOn(payload.note.number)
-        case .noteOff(let payload):
-            print("\nNote Off:", payload.note, payload.velocity, payload.channel)
-            //print("Check status \(keyStates.getStatus(payload.note.number))")
-            keyStates.setStatus(payload.note.number, status: false)
-            print("Check status \(keyStates.getStatus(payload.note.number))")
-            //print(keyStates.getOnOffStatusAll())
-            print(keyStates.getStatusString(payload.note.number))
-            updateChord()
-            sendMIDIOff(payload.note.number)
-        case .cc(let payload):
-            print("CC:", payload.controller, payload.value, payload.channel)
-            sendMIDIEvent(midiEvent)
-        case .programChange:
-            print("Program Change forwarded.")
-            //print("Program Change:", payload.program, payload.channel)
-            sendMIDIEvent(midiEvent)
-        // etc...
-            
-        default:
-            break
+            switch event {
+                
+            case .noteOn(let payload):
+                print("\nNote On:", payload.note, payload.velocity, payload.channel)
+                keyStates.setStatus(payload.note.number, status: true)
+                print(keyStates.getStatusString(payload.note.number))
+                updateChord()
+                sendMIDIOn(payload.note.number)
+            case .noteOff(let payload):
+                print("\nNote Off:", payload.note, payload.velocity, payload.channel)
+                keyStates.setStatus(payload.note.number, status: false)
+                updateChord()
+                sendMIDIOff(payload.note.number)
+            case .cc(let payload):
+                print("CC:", payload.controller, payload.value, payload.channel)
+                sendMIDIEvent(event)
+            case .programChange:
+                print("Program Change forwarded.")
+                //print("Program Change:", payload.program, payload.channel)
+                sendMIDIEvent(event)
+                // etc...
+                
+            default:
+                break
+            }
         }
+    }
+    
+    
+    
+    
+    /* MARK: Common Event Receiver
+    
+    func received(events: [MIDIEvent]) {
+        let events = filterActiveSensingAndClock
+            ? events.filter(sysRealTime: .dropTypes([.activeSensing, .timingClock]))
+            : events
+        
+        // must update properties that result in UI changes on main thread
+        DispatchQueue.main.async {
+            self.receivedEvents.append(contentsOf: events)
+        }
+    }
+    */
+    // MARK: - MIDI Input Connection
+    
+    public var midiInputConnection: MIDIInputConnection? {
+        midiManager?.managedInputConnections[Tags.midiIn]
+    }
+    
+    // MARK: - MIDI Output Connection
+    
+    public var midiOutputConnection: MIDIOutputConnection? {
+        midiManager?.managedOutputConnections[Tags.midiOut]
+    }
+    
+    // MARK: - Test Virtual Endpoints
+    
+    public var midiTestIn1: MIDIInput? {
+        midiManager?.managedInputs[Tags.midiTestIn1]
+    }
+    
+    public var midiTestIn2: MIDIInput? {
+        midiManager?.managedInputs[Tags.midiTestIn2]
+    }
+    
+    public var midiTestOut1: MIDIOutput? {
+        midiManager?.managedOutputs[Tags.midiTestOut1]
+    }
+    
+    public var midiTestOut2: MIDIOutput? {
+        midiManager?.managedOutputs[Tags.midiTestOut2]
+    }
+    
+    public func createVirtualEndpoints() {
+        /*
+        do {
+            try midiManager?.addInput(
+                name: "Test In 1",
+                tag: Tags.midiTestIn1,
+                uniqueID: .userDefaultsManaged(key: Tags.midiTestIn1),
+                receiver: .events { [weak self] events, timeStamp, source in
+                    self.received(events: events)
+                }
+            )
+            
+            try midiManager?.addInput(
+                name: "Test In 2",
+                tag: Tags.midiTestIn2,
+                uniqueID: .userDefaultsManaged(key: Tags.midiTestIn2),
+                receiver: .events { [weak self] events, timeStamp, source in
+                    self.received(events: events)
+                }
+            )
+            
+            try midiManager?.addOutput(
+                name: "Test Out 1",
+                tag: Tags.midiTestOut1,
+                uniqueID: .userDefaultsManaged(key: Tags.midiTestOut1)
+            )
+            
+            try midiManager?.addOutput(
+                name: "Test Out 2",
+                tag: Tags.midiTestOut2,
+                uniqueID: .userDefaultsManaged(key: Tags.midiTestOut2)
+            )
+        } catch {
+            print(error)
+        }
+         */
+    }
+    
+    public func destroyVirtualInputs() {
+        midiManager?.remove(.input, .all)
+        midiManager?.remove(.output, .all)
+    }
+    
+    @Published
+    public private(set) var virtualsExist: Bool = false
+    
+    private func updateVirtualsExist() {
+        virtualsExist =
+            midiTestIn1 != nil &&
+            midiTestIn2 != nil &&
+            midiTestOut1 != nil &&
+            midiTestOut2 != nil
     }
 }
 
 extension MIDIHelper {
     enum Tags {
-        static let midiIn = "SelectedInputConnection"
-        static let midiOut = "SelectedOutputConnection"
+        static let midiIn = "KeyLab mkII 88"
+        static let midiOut = "modwave module"
         
         static let midiTestIn1 = "TestIn1"
         static let midiTestIn2 = "TestIn2"

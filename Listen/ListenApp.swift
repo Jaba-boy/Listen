@@ -13,21 +13,45 @@ import SwiftUI
 
 @main
 struct ListenApp: App {
-   
-    
-    @State var midiManager = ObservableMIDIManager(
+    @ObservedObject var midiManager = ObservableMIDIManager(
         clientName: "Listen",
         model: "Listen",
-        manufacturer: "S Rowe"
+        manufacturer: "Steve Rowe"
     )
     
+    @ObservedObject var midiHelper = MIDIHelper()
+    
+    @AppStorage(MIDIHelper.PrefKeys.midiInID)
+    var midiInSelectedID: MIDIIdentifier?
+    
+    @AppStorage(MIDIHelper.PrefKeys.midiInDisplayName)
+    var midiInSelectedDisplayName: String?
+    
+    @AppStorage(MIDIHelper.PrefKeys.midiOutID)
+    var midiOutSelectedID: MIDIIdentifier?
+    
+    @AppStorage(MIDIHelper.PrefKeys.midiOutDisplayName)
+    var midiOutSelectedDisplayName: String?
+    
+    init() {
+        
+        midiHelper.setup(midiManager: midiManager)
+    }
     
     var body: some Scene {
-        let helper = MIDIHelper(midiManager)
         WindowGroup {
             
-            ContentView(helper)
+            PickerView()
+            .environmentObject(midiManager)
+            .environmentObject(midiHelper)
+             
+            ContentView(midiHelper)
                 .environmentObject(midiManager)
+                .environmentObject(midiHelper)
+            #if os(macOS)
+                .toolbar { Spacer() } // coax unified titlebar to show
+                .frame(minHeight: 600)
+            #endif
         }
     }
 }

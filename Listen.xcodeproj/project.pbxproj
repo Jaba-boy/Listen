@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		881FA4CC2D54F0810052745F /* PickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 881FA4CB2D54F0810052745F /* PickerView.swift */; };
+		883D51D92D57A5E7001A80C8 /* SelectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 883D51D82D57A5E7001A80C8 /* SelectView.swift */; };
 		8858B73F2D20B13E000A7946 /* ScrollRealTimeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8858B73E2D20B13E000A7946 /* ScrollRealTimeView.swift */; };
 		885D692C2D1F729400C0D4EF /* ListenApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885D692B2D1F729400C0D4EF /* ListenApp.swift */; };
 		885D692E2D1F729400C0D4EF /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885D692D2D1F729400C0D4EF /* ContentView.swift */; };
@@ -18,12 +19,12 @@
 		885D69442D1F73AF00C0D4EF /* Chords.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885D693F2D1F73AF00C0D4EF /* Chords.swift */; };
 		885D69452D1F73AF00C0D4EF /* PianoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885D69402D1F73AF00C0D4EF /* PianoView.swift */; };
 		885D69482D1F755900C0D4EF /* MIDIKit in Frameworks */ = {isa = PBXBuildFile; productRef = 885D69472D1F755900C0D4EF /* MIDIKit */; };
-		88791ACC2D29B10200C772A9 /* PickView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88791ACB2D29B10200C772A9 /* PickView.swift */; };
 		88E32A332D2AA8BE0035B84B /* ArrayExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88E32A322D2AA8BE0035B84B /* ArrayExtensions.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		881FA4CB2D54F0810052745F /* PickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickerView.swift; sourceTree = "<group>"; };
+		883D51D82D57A5E7001A80C8 /* SelectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectView.swift; sourceTree = "<group>"; };
 		8858B73E2D20B13E000A7946 /* ScrollRealTimeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrollRealTimeView.swift; sourceTree = "<group>"; };
 		885D69282D1F729400C0D4EF /* Listen.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Listen.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		885D692B2D1F729400C0D4EF /* ListenApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListenApp.swift; sourceTree = "<group>"; };
@@ -36,7 +37,6 @@
 		885D693D2D1F73AF00C0D4EF /* MIDIHelper.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MIDIHelper.swift; sourceTree = "<group>"; };
 		885D693F2D1F73AF00C0D4EF /* Chords.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Chords.swift; sourceTree = "<group>"; };
 		885D69402D1F73AF00C0D4EF /* PianoView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PianoView.swift; sourceTree = "<group>"; };
-		88791ACB2D29B10200C772A9 /* PickView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickView.swift; sourceTree = "<group>"; };
 		88E32A322D2AA8BE0035B84B /* ArrayExtensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ArrayExtensions.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -55,8 +55,8 @@
 		885D691F2D1F729400C0D4EF = {
 			isa = PBXGroup;
 			children = (
+				883D51D82D57A5E7001A80C8 /* SelectView.swift */,
 				881FA4CB2D54F0810052745F /* PickerView.swift */,
-				88791ACB2D29B10200C772A9 /* PickView.swift */,
 				885D693F2D1F73AF00C0D4EF /* Chords.swift */,
 				885D693C2D1F73AF00C0D4EF /* KeybooardState.swift */,
 				88E32A322D2AA8BE0035B84B /* ArrayExtensions.swift */,
@@ -189,9 +189,9 @@
 				885D69412D1F73AF00C0D4EF /* KeybooardState.swift in Sources */,
 				885D69442D1F73AF00C0D4EF /* Chords.swift in Sources */,
 				885D69452D1F73AF00C0D4EF /* PianoView.swift in Sources */,
-				88791ACC2D29B10200C772A9 /* PickView.swift in Sources */,
 				885D692E2D1F729400C0D4EF /* ContentView.swift in Sources */,
 				885D69422D1F73AF00C0D4EF /* MIDIHelper.swift in Sources */,
+				883D51D92D57A5E7001A80C8 /* SelectView.swift in Sources */,
 				8858B73F2D20B13E000A7946 /* ScrollRealTimeView.swift in Sources */,
 				88E32A332D2AA8BE0035B84B /* ArrayExtensions.swift in Sources */,
 				881FA4CC2D54F0810052745F /* PickerView.swift in Sources */,

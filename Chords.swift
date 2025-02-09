@@ -36,13 +36,13 @@ struct Chord{
         chord.removeLast()
         return chord
     }
-    mutating func transposeChord(_ inc: Int){
-        for i in 0..<notes.count{
-            notes[i] += inc
+   // mutating func transposeChord(_ inc: Int){
+   //     for i in 0..<notes.count{
+    //        notes[i] += inc
             
-        }
+     //   }
         
-    }
+   // }
     func isEqual(_ triad: Array<Int>) -> Bool{
         if notes == triad.sorted(){
             return true
