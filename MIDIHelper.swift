@@ -72,6 +72,7 @@ class MIDIHelper: ObservableObject{
         } catch {
             print("Error creating MIDI connections:", error.localizedDescription)
         }
+        
     }
     
     public func connectTo(_ to: String){
@@ -92,6 +93,7 @@ class MIDIHelper: ObservableObject{
     
     public func getArrayNotesOn() -> Array<Int>{
         var notesOn: Array<Int> = []
+        
         for index in 0..<keyStates.keyState.count{
             if keyStates.keyState[index] == true{
                 notesOn.append(index)
@@ -175,12 +177,12 @@ class MIDIHelper: ObservableObject{
                 print("\nNote On:", payload.note, payload.velocity, payload.channel)
                 keyStates.setStatus(payload.note.number, status: true)
                 print(keyStates.getStatusString(payload.note.number))
-                updateChord()
+                //updateChord()
                 sendMIDIOn(payload.note.number)
             case .noteOff(let payload):
                 print("\nNote Off:", payload.note, payload.velocity, payload.channel)
                 keyStates.setStatus(payload.note.number, status: false)
-                updateChord()
+                //updateChord()
                 sendMIDIOff(payload.note.number)
             case .cc(let payload):
                 print("CC:", payload.controller, payload.value, payload.channel)
@@ -255,14 +257,7 @@ class MIDIHelper: ObservableObject{
                 }
             )
             
-            try midiManager?.addInput(
-                name: "Test In 2",
-                tag: Tags.midiTestIn2,
-                uniqueID: .userDefaultsManaged(key: Tags.midiTestIn2),
-                receiver: .events { [weak self] events, timeStamp, source in
-                    self?.received(events: events)
-                }
-            )
+            
             
             try midiManager?.addOutput(
                 name: "Test Out 1",
@@ -270,11 +265,7 @@ class MIDIHelper: ObservableObject{
                 uniqueID: .userDefaultsManaged(key: Tags.midiTestOut1)
             )
             
-            try midiManager?.addOutput(
-                name: "Test Out 2",
-                tag: Tags.midiTestOut2,
-                uniqueID: .userDefaultsManaged(key: Tags.midiTestOut2)
-            )
+            
         } catch {
             print(error)
         }
