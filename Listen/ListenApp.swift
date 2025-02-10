@@ -40,14 +40,20 @@ struct ListenApp: App {
     
     var body: some Scene {
         WindowGroup {
-            
+            /*
             PickerView()
             .environmentObject(midiManager)
             .environmentObject(midiHelper)
-             
-            ContentView(midiHelper)
-                .environmentObject(midiManager)
-                .environmentObject(midiHelper)
+             */
+            ContentView(
+                keyStates: midiHelper.keyStates,
+                midiInSelectedID: $midiInSelectedID,
+                midiInSelectedDisplayName: $midiInSelectedDisplayName,
+                midiOutSelectedID: $midiOutSelectedID,
+                midiOutSelectedDisplayName: $midiOutSelectedDisplayName
+            )
+            .environmentObject(midiManager)
+            .environmentObject(midiHelper)
             #if os(macOS)
                 .toolbar { Spacer() } // coax unified titlebar to show
                 .frame(minHeight: 600)

@@ -136,11 +136,8 @@ class MIDIHelper: ObservableObject{
     
     func sendMIDIOn(_ note: UInt7) -> Void{
         do{
-            guard let conn = midiManager?.managedOutputConnections["modwave module"] else{
-                print("Could connect to a managedOutputConnection")
-                return
-            }
-            try conn.send(event: .noteOn( note, velocity: .midi1(127), channel: 0x0))
+            
+            try midiOutputConnection?.send(event: .noteOn( note, velocity: .midi1(127), channel: 0x0))
         }
         catch{
             print(error)
@@ -150,11 +147,8 @@ class MIDIHelper: ObservableObject{
     
     func sendMIDIOff(_ note: UInt7) -> Void{
         do{
-            guard let conn = midiManager?.managedOutputConnections["modwave module"] else{
-                print("Could not create connection to send noteoff")
-                return
-            }
-            try conn.send(event: .noteOff(note, velocity: .midi1(0), channel: 0x0))
+           
+            try midiOutputConnection?.send(event: .noteOff(note, velocity: .midi1(0), channel: 0x0))
         }
         catch{
             print(error)
@@ -164,11 +158,8 @@ class MIDIHelper: ObservableObject{
     
     func sendMIDIEvent(_ midiEvent: MIDIEvent){
         do{
-            guard let conn = midiManager?.managedOutputConnections["modwave module"] else{
-                print("Could not create connection to send MIDIEvent" + " \(midiEvent)")
-                return
-            }
-            try conn.send(event: midiEvent)
+            
+            try midiOutputConnection?.send(event: midiEvent)
         }
         catch{
             print(error)
@@ -209,7 +200,7 @@ class MIDIHelper: ObservableObject{
     
     
     
-    /* MARK: Common Event Receiver
+     //MARK: Common Event Receiver
     
     func received(events: [MIDIEvent]) {
         let events = filterActiveSensingAndClock
@@ -221,7 +212,7 @@ class MIDIHelper: ObservableObject{
             self.receivedEvents.append(contentsOf: events)
         }
     }
-    */
+    
     // MARK: - MIDI Input Connection
     
     public var midiInputConnection: MIDIInputConnection? {
@@ -253,14 +244,14 @@ class MIDIHelper: ObservableObject{
     }
     
     public func createVirtualEndpoints() {
-        /*
+        
         do {
             try midiManager?.addInput(
                 name: "Test In 1",
                 tag: Tags.midiTestIn1,
                 uniqueID: .userDefaultsManaged(key: Tags.midiTestIn1),
                 receiver: .events { [weak self] events, timeStamp, source in
-                    self.received(events: events)
+                    self?.received(events: events)
                 }
             )
             
@@ -269,7 +260,7 @@ class MIDIHelper: ObservableObject{
                 tag: Tags.midiTestIn2,
                 uniqueID: .userDefaultsManaged(key: Tags.midiTestIn2),
                 receiver: .events { [weak self] events, timeStamp, source in
-                    self.received(events: events)
+                    self?.received(events: events)
                 }
             )
             
@@ -287,7 +278,7 @@ class MIDIHelper: ObservableObject{
         } catch {
             print(error)
         }
-         */
+         
     }
     
     public func destroyVirtualInputs() {
