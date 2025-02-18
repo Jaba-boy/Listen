@@ -32,11 +32,11 @@
 		885D692F2D1F729600C0D4EF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		885D69322D1F729600C0D4EF /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		885D69342D1F729600C0D4EF /* Listen.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Listen.entitlements; sourceTree = "<group>"; };
-		885D693B2D1F72C600C0D4EF /* MIDIKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = MIDIKit; path = ../../MIDIKit; sourceTree = "<group>"; };
 		885D693C2D1F73AF00C0D4EF /* KeybooardState.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = KeybooardState.swift; sourceTree = "<group>"; };
 		885D693D2D1F73AF00C0D4EF /* MIDIHelper.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MIDIHelper.swift; sourceTree = "<group>"; };
 		885D693F2D1F73AF00C0D4EF /* Chords.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Chords.swift; sourceTree = "<group>"; };
 		885D69402D1F73AF00C0D4EF /* PianoView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PianoView.swift; sourceTree = "<group>"; };
+		889287A72D62B48900ACF326 /* MIDIKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = MIDIKit; path = "../../Documents - iMac/MIDIKit"; sourceTree = "<group>"; };
 		88E32A322D2AA8BE0035B84B /* ArrayExtensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ArrayExtensions.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -101,7 +101,7 @@
 		885D693A2D1F72C600C0D4EF /* Packages */ = {
 			isa = PBXGroup;
 			children = (
-				885D693B2D1F72C600C0D4EF /* MIDIKit */,
+				889287A72D62B48900ACF326 /* MIDIKit */,
 			);
 			name = Packages;
 			sourceTree = "<group>";

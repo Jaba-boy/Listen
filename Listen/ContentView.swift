@@ -12,7 +12,7 @@ import SwiftUI
 struct ContentView: View {
     
     @ObservedObject var keyStates: KeyboardState
-    
+    @State private var isGroupBoxVisible = true
     var chords = Chords()
     
     @EnvironmentObject var midiManager: ObservableMIDIManager
@@ -143,8 +143,7 @@ struct ContentView: View {
         
         HStack{
             VStack {
-                //infoView
-                //    .padding(5)
+                
                 
                 midiInConnectionView
                     .padding(5)
@@ -155,12 +154,20 @@ struct ContentView: View {
                 virtualEndpointsView
                     .padding(5)
                 
-                eventLogView
+                Toggle("Show MIDI Events", isOn: $isGroupBoxVisible).font(.title)
+                                .padding()
+                if isGroupBoxVisible {
+                                GroupBox(label: Text("MIDI Events")) {
+                                    eventLogView
+                                        .multilineTextAlignment(.center)
+                                        .lineLimit(nil)
+                                        .padding()
+                                        .frame(minWidth: 700, minHeight: 660)
+                                }
+                                .padding()
+                            }
             }
-            .multilineTextAlignment(.center)
-            .lineLimit(nil)
-            .padding()
-            .frame(minWidth: 700, minHeight: 660)
+            
         }
         VStack{
             
