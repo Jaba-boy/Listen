@@ -178,12 +178,12 @@ class MIDIHelper: ObservableObject{
                 keyStates.setStatus(payload.note.number, status: true)
                 print(keyStates.getStatusString(payload.note.number))
                 //updateChord()
-                sendMIDIOn(payload.note.number)
+                sendMIDIEvent(event)
             case .noteOff(let payload):
                 print("\nNote Off:", payload.note, payload.velocity, payload.channel)
                 keyStates.setStatus(payload.note.number, status: false)
                 //updateChord()
-                sendMIDIOff(payload.note.number)
+                sendMIDIEvent(event)
             case .cc(let payload):
                 print("CC:", payload.controller, payload.value, payload.channel)
                 sendMIDIEvent(event)
@@ -191,7 +191,8 @@ class MIDIHelper: ObservableObject{
                 print("Program Change forwarded.")
                 //print("Program Change:", payload.program, payload.channel)
                 sendMIDIEvent(event)
-                // etc...
+            case .pressure:
+                sendMIDIEvent(event)
                 
             default:
                 break
