@@ -142,93 +142,82 @@ struct ContentView: View {
     var body: some View {
         
         HStack{
-            VStack {
-                
-                
+            
+            
+            GroupBox{
                 midiInConnectionView
                     .padding(5)
-                
+            }
+            GroupBox{
                 midiOutConnectionView
                     .padding(5)
-                
+            }
+            GroupBox{
                 virtualEndpointsView
                     .padding(5)
-                
-                Toggle("Show MIDI Events", isOn: $isGroupBoxVisible).font(.title)
-                                .padding()
-                if isGroupBoxVisible {
-                                GroupBox(label: Text("MIDI Events")) {
-                                    eventLogView
-                                        .multilineTextAlignment(.center)
-                                        .lineLimit(nil)
-                                        .padding()
-                                        .frame(minWidth: 700, minHeight: 660)
-                                }
-                                .padding()
-                            }
             }
-            
         }
+        .frame(width: 1000,height: 50)
+        .padding(20)
+                
+            
+            
+        
         VStack{
             
-            //Color.gray
-            //    .cornerRadius(10)
-            //   .padding()
-           
-            
-            GroupBox{
-                
-                Text("MIDI Scale - Notes State: 0 - 119").foregroundColor(.red)
-                
-                Text(keyStates.notesStateString)
-                //var onoff = String(keyStates)
-                //Text()
-            }
-        
-            
-            GroupBox{
-                Text("Notes On").foregroundColor(.red)
-                Button("Panic", action: {midiHelper.clear()})
-                GroupBox{
-                    Text(midiHelper.keyStates.getNotesOn())
+            Toggle("Show MIDI Events", isOn: $isGroupBoxVisible).font(.title)
+            //.padding()
+            if isGroupBoxVisible {
+                GroupBox(label: Text("MIDI Events")) {
+                    eventLogView
+                        .multilineTextAlignment(.center)
+                        .lineLimit(nil)
+                        .padding()
+                        .frame(width: 1000, height: 310)
                 }
+                .padding()
             }
-            //.padding(20)
-            
-                Text("Chord Detected").foregroundColor(.red)
-                
-                    Text(chords.getChordName(midiHelper.getArrayNotesOn()))
-                
-            
             
             
             ZStack{
                 
-                    //Color.teal
-                    //.cornerRadius(10)
-                    //.padding(2)
-                    
-                VStack{
+                GroupBox{
                     PianoView(midiHelper)
-                        .scaleEffect(0.3)
-                    //.frame(width: 4010)
-                        .frame(width: 1500, height: 170)
+                        .scaleEffect(0.2)
+                        .frame(width: 1000, height: 100)
                     
                 }
-                .frame(width: 1800)
-                .cornerRadius(20)
-                .padding(10)
-                }
-                //.frame(width: 850)
+                //.frame(width: 1100)
+                //.padding(20)
             }
-            .frame(width: 1400)
-            .padding(20)
             
         }
-        //.frame(width: 1550)
-        //.padding(10)
-        //.cornerRadius(20)
-    
+        HStack{
+            
+                GroupBox{
+                    
+                    Text("MIDI Scale - Notes State: 0 - 119").foregroundColor(.red)
+                    
+                    Text(keyStates.notesStateString)
+                    //var onoff = String(keyStates)
+                    //Text()
+                }
+                GroupBox{
+                    Text("Notes On").foregroundColor(.red)
+                    Button("Panic", action: {midiHelper.clear()})
+                    GroupBox{
+                        Text(midiHelper.keyStates.getNotesOn())
+                    }
+                }
+                GroupBox{
+                    Text("Chord Detected").foregroundColor(.red)
+                    Text(chords.getChordName(midiHelper.getArrayNotesOn()))
+                }
+            
+        }
+        .frame(minWidth: 1000)
+        
+    }
 }
 
 extension ContentView {
