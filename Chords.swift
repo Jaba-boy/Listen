@@ -57,7 +57,7 @@ struct Chords{
     var allChords: Array<Chord> = []
     
     init () {
-        
+        print("In Chords.init()")
         var octave = 0
         for _ in 0..<9{
             for i in 0..<12{

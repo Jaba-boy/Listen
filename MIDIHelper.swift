@@ -15,7 +15,7 @@ import CoreMIDI
 class MIDIHelper: ObservableObject{
     
     
-    //var midiManager: ObservableMIDIManager?
+    
     let inputTag = "Listen"
     @Published
     var keyStates = KeyboardState()
@@ -76,27 +76,18 @@ class MIDIHelper: ObservableObject{
         
     }
     
-    public func connectTo(_ to: String){
-        
-        print(to)
-        
-    }
+	
     
     public func clear(){
-        for index in 0..<keyStates.keyState.count{
-            if keyStates.keyState[index] == true {
-                sendMIDIOff(UInt7(index))
-                
-            }
-        }
+		var none = "none"
     }
     
     
     public func getArrayNotesOn() -> Array<Int>{
         var notesOn: Array<Int> = []
         
-        for index in 0..<keyStates.keyState.count{
-            if keyStates.keyState[index] == true{
+		for (index, item) in keyStates.keyStates.enumerated(){
+			if item == true{
                 notesOn.append(index)
             }
         }
@@ -134,7 +125,7 @@ class MIDIHelper: ObservableObject{
         }
     }
     public func getNoteState(_ note: UInt7) -> Bool{
-        return keyStates.keyState[Int(note)]
+        return keyStates.keyStates[Int(note)]
     }
     
     func sendMIDIOn(_ note: UInt7) -> Void{
@@ -204,17 +195,17 @@ class MIDIHelper: ObservableObject{
     
     
      //MARK: Common Event Receiver
+	private func received(events: [MIDIEvent]) {
+		let events = filterActiveSensingAndClock
+			? events.filter(sysRealTime: .dropTypes([.activeSensing, .timingClock]))
+			: events
+		
+		// must update properties that result in UI changes on main thread
+		DispatchQueue.main.async {
+			self.receivedEvents.append(contentsOf: events)
+		}
+	}
     
-    func received(events: [MIDIEvent]) {
-        let events = filterActiveSensingAndClock
-            ? events.filter(sysRealTime: .dropTypes([.activeSensing, .timingClock]))
-            : events
-        
-        // must update properties that result in UI changes on main thread
-        DispatchQueue.main.async {
-            self.receivedEvents.append(contentsOf: events)
-        }
-    }
     
     // MARK: - MIDI Input Connection
     
@@ -248,12 +239,14 @@ class MIDIHelper: ObservableObject{
                 name: "Test In 1",
                 tag: Tags.midiTestIn1,
                 uniqueID: .userDefaultsManaged(key: Tags.midiTestIn1),
-                receiver: .events { [weak self] events, timeStamp, source in
-                    self?.received(events: events)
-                }
-            )
-            
-            
+				receiver:
+						.events { [weak self] events, timeStamp, source in
+							self?.received(events: events)
+						}
+							
+							)
+							
+						
             
             try midiManager?.addOutput(
                 name: "Test Out 1",
@@ -268,21 +261,22 @@ class MIDIHelper: ObservableObject{
          
     }
     
-    public func destroyVirtualInputs() {
+    func destroyVirtualInputs() {
         midiManager?.remove(.input, .all)
         midiManager?.remove(.output, .all)
     }
     
-    @Published
+   
     public private(set) var virtualsExist: Bool = false
     
-    private func updateVirtualsExist() {
-        virtualsExist =
-            midiTestIn1 != nil &&
-            midiTestOut1 != nil
+	private func updateVirtualsExist() {
+		virtualsExist =
+		midiTestIn1 != nil &&
+		midiTestOut1 != nil
+	}
             
     }
-}
+
 
 extension MIDIHelper {
     enum Tags {
@@ -307,4 +301,4 @@ extension MIDIHelper {
     }
 }
 
-
+				

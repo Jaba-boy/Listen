@@ -21,7 +21,7 @@ struct PianoView: View{
     init(_ helper: MIDIHelper){
         self.midiHelper = helper
         keyboardState = midiHelper.keyStates
-        keyState = keyboardState.keyState
+		keyState = midiHelper.keyStates.keyStates
         
     }
     

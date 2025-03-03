@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import MIDIKitIO
+import MIDIKit
 
 typealias MIDINumber = UInt7
 typealias MIDIStateArray = Array<Bool>
@@ -16,15 +16,15 @@ import SwiftUI
 
 class KeyboardState: ObservableObject{
     
-    
-    public var keyState: MIDIStateArray
+    @Published var chords = Chords()
+    @Published var keyStates: MIDIStateArray
     var arrayOnOff: String = ""
     var midinotes: Array<(String,Int)> = []
     
     
     
     init(){
-        keyState = Array(repeating: false, count: 120)
+        keyStates = Array(repeating: false, count: 120)
         var runningCount = 0
         let notes = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"]
         
@@ -54,9 +54,9 @@ class KeyboardState: ObservableObject{
     public func getStatus(_ midinum: MIDINumber) -> Bool{
         if midinum >= 0 && midinum < 120{
             if debugOut {
-                print("Key \(midinum) status \(keyState[Int(midinum)])")
+                print("Key \(midinum) status \(keyStates[Int(midinum)])")
             }
-            return keyState[Int(midinum)]
+            return keyStates[Int(midinum)]
             
         } else{
             print("Invalid Midinote \(midinum)")
@@ -78,8 +78,8 @@ class KeyboardState: ObservableObject{
     public func getNotesOn() -> String{
         //var arrayOn: [String] = []
         var retString = "[   "
-        for i in 0..<keyState.count{
-            if keyState[i]{
+		for i in 0..<keyStates.count{
+            if keyStates[i]{
                 retString += getNoteName(UInt7(i)) + "   "
                 
             }
@@ -92,7 +92,7 @@ class KeyboardState: ObservableObject{
             let name = midinotes[Int(midinum)]
             let string = name.0 + "\(name.1)"
             //return String( "Note \(string) Key \(midinum) \(keyState[Int(midinum)] )")
-            return "Note \(string) Key \(midinum) \(keyState[Int(midinum)] )"
+            return "Note \(string) Key \(midinum) \(keyStates[Int(midinum)] )"
         }else {
             print("Invalid midinote \(midinum)")
         }
@@ -103,7 +103,7 @@ class KeyboardState: ObservableObject{
     
     public func getOnOffStatusAll() -> String {
         var stringAll = ""
-        for note in keyState {
+        for note in keyStates {
             if note == true {
                 stringAll += "_"
             }
@@ -117,15 +117,8 @@ class KeyboardState: ObservableObject{
     
     public func setStatus(_ midinum: MIDINumber, status: Bool) {
         if midinum >= 0 {
-            if debugOut {
-                print("Key \(midinum) set to \(status)")
-            }
-            if midinum < 120{
-                keyState[Int(midinum)] = status
-            }
-            else{
-                print("MIDI Number \(midinum) out of range")
-            }
+           
+			keyStates[Int(midinum)] = status
         }
     }
     

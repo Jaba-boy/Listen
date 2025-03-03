@@ -13,7 +13,7 @@ struct ContentView: View {
     
     @ObservedObject var keyStates: KeyboardState
     @State private var isGroupBoxVisible = true
-    var chords = Chords()
+    //var chords = Chords()
     
     @EnvironmentObject var midiManager: ObservableMIDIManager
     @EnvironmentObject var midiHelper: MIDIHelper
@@ -214,11 +214,12 @@ struct ContentView: View {
                         Text(midiHelper.keyStates.getNotesOn())
                     }
                 }
+			/*
                 GroupBox{
                     Text("Chord Detected").foregroundColor(.red)
-                    Text(chords.getChordName(midiHelper.getArrayNotesOn()))
+					Text(midiHelper.keyStates.chords.getChordName(midiHelper.getArrayNotesOn()))
                 }
-            
+            */
         }
         .frame(minWidth: 1000)
 		
