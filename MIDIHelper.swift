@@ -72,6 +72,7 @@ class MIDIHelper: ObservableObject{
         } catch {
             print("Error creating MIDI connections:", error.localizedDescription)
         }
+		createVirtualEndpoints()
         
     }
     
@@ -166,6 +167,7 @@ class MIDIHelper: ObservableObject{
         catch{
             print(error)
         }
+		print(midiEvent.debugDescription)
     }
    
     private func received(midiEvent: [MIDIEvent])  {
@@ -174,25 +176,23 @@ class MIDIHelper: ObservableObject{
             switch event {
                 
             case .noteOn(let payload):
-                print("\nNote On:", payload.note, payload.velocity, payload.channel)
+                
                 keyStates.setStatus(payload.note.number, status: true)
-                print(keyStates.getStatusString(payload.note.number))
+                
                 //updateChord()
                 sendMIDIEvent(event)
             case .noteOff(let payload):
-                print("\nNote Off:", payload.note, payload.velocity, payload.channel)
                 keyStates.setStatus(payload.note.number, status: false)
                 //updateChord()
                 sendMIDIEvent(event)
-            case .cc(let payload):
-                print("CC:", payload.controller, payload.value, payload.channel)
+            case .cc:
                 sendMIDIEvent(event)
             case .programChange:
-                print("Program Change forwarded.")
-                //print("Program Change:", payload.program, payload.channel)
                 sendMIDIEvent(event)
             case .pressure:
                 sendMIDIEvent(event)
+			case .notePressure:
+				sendMIDIEvent(event)
                 
             default:
                 break
@@ -234,17 +234,12 @@ class MIDIHelper: ObservableObject{
         midiManager?.managedInputs[Tags.midiTestIn1]
     }
     
-    public var midiTestIn2: MIDIInput? {
-        midiManager?.managedInputs[Tags.midiTestIn2]
-    }
     
     public var midiTestOut1: MIDIOutput? {
         midiManager?.managedOutputs[Tags.midiTestOut1]
     }
     
-    public var midiTestOut2: MIDIOutput? {
-        midiManager?.managedOutputs[Tags.midiTestOut2]
-    }
+    
     
     public func createVirtualEndpoints() {
         
@@ -284,9 +279,8 @@ class MIDIHelper: ObservableObject{
     private func updateVirtualsExist() {
         virtualsExist =
             midiTestIn1 != nil &&
-            midiTestIn2 != nil &&
-            midiTestOut1 != nil &&
-            midiTestOut2 != nil
+            midiTestOut1 != nil
+            
     }
 }
 
@@ -296,9 +290,8 @@ extension MIDIHelper {
         static let midiOut = "modwave module"
         
         static let midiTestIn1 = "TestIn1"
-        static let midiTestIn2 = "TestIn2"
         static let midiTestOut1 = "TestOut1"
-        static let midiTestOut2 = "TestOut2"
+        
     }
     
     enum PrefKeys {

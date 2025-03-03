@@ -190,10 +190,11 @@ struct ContentView: View {
                         .frame(width: 1000, height: 100)
                     
                 }
-				.cornerRadius(25)
-				.padding(20)
-				.shadow(color: Color.black, radius: 5, x: 5, y: 5)
+				
             }
+			.cornerRadius(25)
+			.padding(20)
+			.shadow(color: Color.black, radius: 5, x: 5, y: 5)
             
         }
         HStack{
@@ -242,7 +243,7 @@ extension ContentView {
     
     private func sendToVirtuals(_ event: MIDIEvent) {
         try? midiHelper.midiTestOut1?.send(event: event)
-        try? midiHelper.midiTestOut2?.send(event: event)
+        
     }
     
     private func color(for event: MIDIEvent) -> Color? {
@@ -250,6 +251,8 @@ extension ContentView {
         case .noteOn: return .green
         case .noteOff: return .red
         case .cc: return .orange
+		case .pressure: return .blue
+		case .notePressure: return .teal
         default: return nil
         }
     }
