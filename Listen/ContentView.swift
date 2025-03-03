@@ -172,8 +172,11 @@ struct ContentView: View {
                     eventLogView
                         .multilineTextAlignment(.center)
                         .lineLimit(nil)
-                        .padding()
+                        //.padding()
                         .frame(width: 1000, height: 310)
+						.cornerRadius(25)
+						.padding(20)
+						.shadow(color: Color.black, radius: 5, x: 5, y: 5)
                 }
                 .padding()
             }
@@ -187,8 +190,9 @@ struct ContentView: View {
                         .frame(width: 1000, height: 100)
                     
                 }
-                //.frame(width: 1100)
-                //.padding(20)
+				.cornerRadius(25)
+				.padding(20)
+				.shadow(color: Color.black, radius: 5, x: 5, y: 5)
             }
             
         }

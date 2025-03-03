@@ -62,14 +62,14 @@ struct Chords{
         for _ in 0..<9{
             for i in 0..<12{
                 // Major Triads & Inversion
-                allChords.append(Chord(name: notesDef[i] + "M", notes: [0+i+octave,4+i+octave,7+i+octave]))
-                allChords.append(Chord(name: notesDef[i] + "M/\(scale[(i) + 4])" , notes: [4+i+octave,7+i+octave,12+i+octave]))
-                allChords.append(Chord(name: notesDef[i] + "M/\(scale[(i) + 7])", notes: [7+i+octave,12+i+octave,16+i+octave]))
+                allChords.append(Chord(name: notesDef[i] + "maj", notes: [0+i+octave,4+i+octave,7+i+octave]))
+                allChords.append(Chord(name: notesDef[i] + "maj/\(scale[(i) + 4])" , notes: [4+i+octave,7+i+octave,12+i+octave]))
+                allChords.append(Chord(name: notesDef[i] + "maj/\(scale[(i) + 7])", notes: [7+i+octave,12+i+octave,16+i+octave]))
                 
                 // Augmented Major Triads
                 allChords.append(Chord(name: notesDef[i] + "aug", notes: [0+i+octave,4+i+octave,8+i+octave]))
-                //allChords.append(Chord(name: notesDef[i] + "aug/\(scale[(i) + 4])" , notes: [4+i+octave,8+i+octave,12+i+octave]))
-                //allChords.append(Chord(name: notesDef[i] + "aug/\(scale[(i) + 8])", notes: [8+i+octave,12+i+octave,16+i+octave]))
+                allChords.append(Chord(name: notesDef[i] + "aug/\(scale[(i) + 4])" , notes: [4+i+octave,8+i+octave,12+i+octave]))
+                allChords.append(Chord(name: notesDef[i] + "aug/\(scale[(i) + 8])", notes: [8+i+octave,12+i+octave,16+i+octave]))
                 
                 
                 
@@ -84,16 +84,16 @@ struct Chords{
                 allChords.append(Chord(name: notesDef[i] + "º/\(scale[(i) + 6])", notes: [6+i+octave,12+i+octave,15+i+octave]))
                 
                 // Major Dominant 7th (11th key)
-                allChords.append(Chord(name: notesDef[i] + "7", notes: [0+i+octave,4+i+octave,7+i+octave,10+i+octave]))
-                allChords.append(Chord(name: notesDef[i] + "7/\(scale[(i) + 4])", notes: [4+i+octave,7+i+octave,10+i+octave,12+i+octave]))
-                allChords.append(Chord(name: notesDef[i] + "7/\(scale[(i) + 7])", notes: [7+i+octave,10+i+octave,12+i+octave,16+i+octave]))
-                allChords.append(Chord(name: notesDef[i] + "7/\(scale[(i) + 10])", notes: [10+i+octave,12+i+octave,16+i+octave,19+i+octave]))
+                allChords.append(Chord(name: notesDef[i] + "dom7", notes: [0+i+octave,4+i+octave,7+i+octave,10+i+octave]))
+                allChords.append(Chord(name: notesDef[i] + "dom7/\(scale[(i) + 4])", notes: [4+i+octave,7+i+octave,10+i+octave,12+i+octave]))
+                allChords.append(Chord(name: notesDef[i] + "dom7/\(scale[(i) + 7])", notes: [7+i+octave,10+i+octave,12+i+octave,16+i+octave]))
+                allChords.append(Chord(name: notesDef[i] + "dom7/\(scale[(i) + 10])", notes: [10+i+octave,12+i+octave,16+i+octave,19+i+octave]))
                 
                 // Major 7th (12th key)
-                allChords.append( Chord(name: notesDef[i] + "M7",  notes: [0+i+octave,4+i+octave,7+i+octave,11+i+octave]))
-                allChords.append( Chord(name: notesDef[i] + "M7/\(scale[(i) + 4])",  notes: [4+i+octave,7+i+octave,11+i+octave,12+i+octave]))
-                allChords.append( Chord(name: notesDef[i] + "M7/\(scale[(i) + 7])",  notes: [7+i+octave,11+i+octave,12+i+octave,16+i+octave]))
-                allChords.append( Chord(name: notesDef[i] + "M7/\(scale[(i) + 11])",  notes: [11+i+octave,12+i+octave,16+i+octave,19+i+octave]))
+                allChords.append( Chord(name: notesDef[i] + "maj7",  notes: [0+i+octave,4+i+octave,7+i+octave,11+i+octave]))
+                allChords.append( Chord(name: notesDef[i] + "maj7/\(scale[(i) + 4])",  notes: [4+i+octave,7+i+octave,11+i+octave,12+i+octave]))
+                allChords.append( Chord(name: notesDef[i] + "maj7/\(scale[(i) + 7])",  notes: [7+i+octave,11+i+octave,12+i+octave,16+i+octave]))
+                allChords.append( Chord(name: notesDef[i] + "maj7/\(scale[(i) + 11])",  notes: [11+i+octave,12+i+octave,16+i+octave,19+i+octave]))
                 
                 // Minor 7th (11th key)
                 allChords.append(Chord(name: notesDef[i] + "m7", notes: [0+i+octave,3+i+octave,7+i+octave,10+i+octave]))
