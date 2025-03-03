@@ -25,6 +25,7 @@
 /* Begin PBXFileReference section */
 		881FA4CB2D54F0810052745F /* PickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickerView.swift; sourceTree = "<group>"; };
 		883D51D82D57A5E7001A80C8 /* SelectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectView.swift; sourceTree = "<group>"; };
+		8852980E2D753C250058DFB9 /* MIDIKit-0.9.6 */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = "MIDIKit-0.9.6"; path = "../../../Downloads/MIDIKit-0.9.6"; sourceTree = "<group>"; };
 		8858B73E2D20B13E000A7946 /* ScrollRealTimeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrollRealTimeView.swift; sourceTree = "<group>"; };
 		885D69282D1F729400C0D4EF /* Listen.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Listen.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		885D692B2D1F729400C0D4EF /* ListenApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListenApp.swift; sourceTree = "<group>"; };
@@ -36,7 +37,6 @@
 		885D693D2D1F73AF00C0D4EF /* MIDIHelper.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MIDIHelper.swift; sourceTree = "<group>"; };
 		885D693F2D1F73AF00C0D4EF /* Chords.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Chords.swift; sourceTree = "<group>"; };
 		885D69402D1F73AF00C0D4EF /* PianoView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PianoView.swift; sourceTree = "<group>"; };
-		889287A72D62B48900ACF326 /* MIDIKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = MIDIKit; path = "../../Documents - iMac/MIDIKit"; sourceTree = "<group>"; };
 		88E32A322D2AA8BE0035B84B /* ArrayExtensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ArrayExtensions.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -101,7 +101,7 @@
 		885D693A2D1F72C600C0D4EF /* Packages */ = {
 			isa = PBXGroup;
 			children = (
-				889287A72D62B48900ACF326 /* MIDIKit */,
+				8852980E2D753C250058DFB9 /* MIDIKit-0.9.6 */,
 			);
 			name = Packages;
 			sourceTree = "<group>";

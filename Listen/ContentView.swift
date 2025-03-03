@@ -216,6 +216,12 @@ struct ContentView: View {
             
         }
         .frame(minWidth: 1000)
+		
+			.cornerRadius(25)
+			.padding(20)
+			.shadow(color: Color.black, radius: 5, x: 5, y: 5)
+
+		
         
     }
 }
