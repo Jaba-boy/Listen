@@ -174,11 +174,11 @@ struct ContentView: View {
                         .lineLimit(nil)
                         //.padding()
                         .frame(width: 1000, height: 310)
-						.cornerRadius(25)
-						.padding(20)
-						.shadow(color: Color.black, radius: 5, x: 5, y: 5)
+						
                 }
-                .padding()
+				.cornerRadius(25)
+				.padding(20)
+				.shadow(color: Color.black, radius: 5, x: 5, y: 5)
             }
             
             
