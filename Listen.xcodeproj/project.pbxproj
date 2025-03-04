@@ -19,6 +19,11 @@
 		885D69442D1F73AF00C0D4EF /* Chords.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885D693F2D1F73AF00C0D4EF /* Chords.swift */; };
 		885D69452D1F73AF00C0D4EF /* PianoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885D69402D1F73AF00C0D4EF /* PianoView.swift */; };
 		885D69482D1F755900C0D4EF /* MIDIKit in Frameworks */ = {isa = PBXBuildFile; productRef = 885D69472D1F755900C0D4EF /* MIDIKit */; };
+		88CD3DD72D7766830079C7B0 /* Listen_iOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88CD3DD62D7766830079C7B0 /* Listen_iOSApp.swift */; };
+		88CD3DD92D7766830079C7B0 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88CD3DD82D7766830079C7B0 /* ContentView.swift */; };
+		88CD3DDB2D7766850079C7B0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 88CD3DDA2D7766850079C7B0 /* Assets.xcassets */; };
+		88CD3DDE2D7766850079C7B0 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 88CD3DDD2D7766850079C7B0 /* Preview Assets.xcassets */; };
+		88CD3DE32D7766F50079C7B0 /* MIDIKit in Frameworks */ = {isa = PBXBuildFile; productRef = 88CD3DE22D7766F50079C7B0 /* MIDIKit */; };
 		88E32A332D2AA8BE0035B84B /* ArrayExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88E32A322D2AA8BE0035B84B /* ArrayExtensions.swift */; };
 /* End PBXBuildFile section */
 
@@ -37,6 +42,11 @@
 		885D693D2D1F73AF00C0D4EF /* MIDIHelper.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MIDIHelper.swift; sourceTree = "<group>"; };
 		885D693F2D1F73AF00C0D4EF /* Chords.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Chords.swift; sourceTree = "<group>"; };
 		885D69402D1F73AF00C0D4EF /* PianoView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PianoView.swift; sourceTree = "<group>"; };
+		88CD3DD42D7766830079C7B0 /* Listen iOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Listen iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		88CD3DD62D7766830079C7B0 /* Listen_iOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Listen_iOSApp.swift; sourceTree = "<group>"; };
+		88CD3DD82D7766830079C7B0 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		88CD3DDA2D7766850079C7B0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		88CD3DDD2D7766850079C7B0 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		88E32A322D2AA8BE0035B84B /* ArrayExtensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ArrayExtensions.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -46,6 +56,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				885D69482D1F755900C0D4EF /* MIDIKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		88CD3DD12D7766830079C7B0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				88CD3DE32D7766F50079C7B0 /* MIDIKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +83,7 @@
 				8858B73E2D20B13E000A7946 /* ScrollRealTimeView.swift */,
 				885D693A2D1F72C600C0D4EF /* Packages */,
 				885D692A2D1F729400C0D4EF /* Listen */,
+				88CD3DD52D7766830079C7B0 /* Listen iOS */,
 				885D69292D1F729400C0D4EF /* Products */,
 				885D69462D1F755900C0D4EF /* Frameworks */,
 			);
@@ -74,6 +93,7 @@
 			isa = PBXGroup;
 			children = (
 				885D69282D1F729400C0D4EF /* Listen.app */,
+				88CD3DD42D7766830079C7B0 /* Listen iOS.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -113,6 +133,25 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
+		88CD3DD52D7766830079C7B0 /* Listen iOS */ = {
+			isa = PBXGroup;
+			children = (
+				88CD3DD62D7766830079C7B0 /* Listen_iOSApp.swift */,
+				88CD3DD82D7766830079C7B0 /* ContentView.swift */,
+				88CD3DDA2D7766850079C7B0 /* Assets.xcassets */,
+				88CD3DDC2D7766850079C7B0 /* Preview Content */,
+			);
+			path = "Listen iOS";
+			sourceTree = "<group>";
+		};
+		88CD3DDC2D7766850079C7B0 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				88CD3DDD2D7766850079C7B0 /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -136,6 +175,26 @@
 			productReference = 885D69282D1F729400C0D4EF /* Listen.app */;
 			productType = "com.apple.product-type.application";
 		};
+		88CD3DD32D7766830079C7B0 /* Listen iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 88CD3DDF2D7766850079C7B0 /* Build configuration list for PBXNativeTarget "Listen iOS" */;
+			buildPhases = (
+				88CD3DD02D7766830079C7B0 /* Sources */,
+				88CD3DD12D7766830079C7B0 /* Frameworks */,
+				88CD3DD22D7766830079C7B0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Listen iOS";
+			packageProductDependencies = (
+				88CD3DE22D7766F50079C7B0 /* MIDIKit */,
+			);
+			productName = "Listen iOS";
+			productReference = 88CD3DD42D7766830079C7B0 /* Listen iOS.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -147,6 +206,9 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					885D69272D1F729400C0D4EF = {
+						CreatedOnToolsVersion = 14.3.1;
+					};
+					88CD3DD32D7766830079C7B0 = {
 						CreatedOnToolsVersion = 14.3.1;
 					};
 				};
@@ -165,6 +227,7 @@
 			projectRoot = "";
 			targets = (
 				885D69272D1F729400C0D4EF /* Listen */,
+				88CD3DD32D7766830079C7B0 /* Listen iOS */,
 			);
 		};
 /* End PBXProject section */
@@ -176,6 +239,15 @@
 			files = (
 				885D69332D1F729600C0D4EF /* Preview Assets.xcassets in Resources */,
 				885D69302D1F729600C0D4EF /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		88CD3DD22D7766830079C7B0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				88CD3DDE2D7766850079C7B0 /* Preview Assets.xcassets in Resources */,
+				88CD3DDB2D7766850079C7B0 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -196,6 +268,15 @@
 				88E32A332D2AA8BE0035B84B /* ArrayExtensions.swift in Sources */,
 				881FA4CC2D54F0810052745F /* PickerView.swift in Sources */,
 				885D692C2D1F729400C0D4EF /* ListenApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		88CD3DD02D7766830079C7B0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				88CD3DD92D7766830079C7B0 /* ContentView.swift in Sources */,
+				88CD3DD72D7766830079C7B0 /* Listen_iOSApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -329,7 +410,10 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Listen;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationLandscapeLeft;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -337,6 +421,9 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = jaba8877.Listen;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = macosx;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 			};
@@ -356,7 +443,10 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Listen;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationLandscapeLeft;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -364,8 +454,80 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = jaba8877.Listen;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = macosx;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		88CD3DE02D7766850079C7B0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Listen iOS/Preview Content\"";
+				DEVELOPMENT_TEAM = Q88KPZJRFL;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.github.Jaba-boy.Listen-iOS.Listen-iOS";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		88CD3DE12D7766850079C7B0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Listen iOS/Preview Content\"";
+				DEVELOPMENT_TEAM = Q88KPZJRFL;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.github.Jaba-boy.Listen-iOS.Listen-iOS";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
@@ -390,10 +552,23 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		88CD3DDF2D7766850079C7B0 /* Build configuration list for PBXNativeTarget "Listen iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				88CD3DE02D7766850079C7B0 /* Debug */,
+				88CD3DE12D7766850079C7B0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCSwiftPackageProductDependency section */
 		885D69472D1F755900C0D4EF /* MIDIKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MIDIKit;
+		};
+		88CD3DE22D7766F50079C7B0 /* MIDIKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = MIDIKit;
 		};

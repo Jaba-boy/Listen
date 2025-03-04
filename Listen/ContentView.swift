@@ -140,94 +140,102 @@ struct ContentView: View {
     
     
     var body: some View {
-        
-        HStack{
-            
-            
-            GroupBox{
-                midiInConnectionView
-                    .padding(5)
-            }
-            GroupBox{
-                midiOutConnectionView
-                    .padding(5)
-            }
-            GroupBox{
-                virtualEndpointsView
-                    .padding(5)
-            }
-        }
-        .frame(width: 1000,height: 50)
-        .padding(20)
-                
-            
-            
-        
-        VStack{
-            
-            Toggle("Show MIDI Events", isOn: $isGroupBoxVisible).font(.title)
-            //.padding()
-            if isGroupBoxVisible {
-                GroupBox(label: Text("MIDI Events")) {
-                    eventLogView
-                        .multilineTextAlignment(.center)
-                        .lineLimit(nil)
-                        //.padding()
-                        .frame(width: 1000, height: 310)
+		GroupBox{
+			HStack{
+				Image(systemName: "pianokeys")
+					.scaledToFill()
+					.padding(15.0)
+					.scaleEffect(5.0)
+			}
+			HStack{
+				
+				
+				GroupBox{
+					midiInConnectionView
+						.padding(5)
+				}
+				GroupBox{
+					midiOutConnectionView
+						.padding(5)
+				}
+				GroupBox{
+					virtualEndpointsView
+						.padding(5)
+				}
+			}
+			//.frame(width: 1000,height: 50)
+			.cornerRadius(7.5)
+			.padding(20)
+			.shadow(color: Color.black, radius: 5, x: 5, y: 5)
+			
+			
+			
+			
+			VStack{
+				
+				Toggle("Show MIDI Events", isOn: $isGroupBoxVisible).font(.title)
+				//.padding()
+				if isGroupBoxVisible {
+					GroupBox(label: Text("MIDI Events")) {
+						eventLogView
+							.multilineTextAlignment(.center)
+							.lineLimit(nil)
+						//.padding()
+							.frame(width: 1000, height: 310)
 						
-                }
+					}
+					.cornerRadius(25)
+					.padding(20)
+					.shadow(color: Color.black, radius: 5, x: 5, y: 5)
+				}
+				
+				
+				ZStack{
+					
+					GroupBox{
+						PianoView(midiHelper)
+							.scaleEffect(0.2)
+							.frame(width: 1000, height: 100)
+						
+					}
+					
+				}
 				.cornerRadius(25)
 				.padding(20)
 				.shadow(color: Color.black, radius: 5, x: 5, y: 5)
-            }
-            
-            
-            ZStack{
-                
-                GroupBox{
-                    PianoView(midiHelper)
-                        .scaleEffect(0.2)
-                        .frame(width: 1000, height: 100)
-                    
-                }
 				
-            }
+			}
+			HStack{
+				GroupBox{
+					GroupBox{
+						
+						Text("MIDI Scale - Notes State: 0 - 119").foregroundColor(.red)
+						
+						Text(keyStates.notesStateString)
+						//var onoff = String(keyStates)
+						//Text()
+					}
+					GroupBox{
+						Text("Notes On").foregroundColor(.red)
+						Button("Panic", action: {midiHelper.clear()})
+						GroupBox{
+							Text(midiHelper.keyStates.getNotesOn())
+						}
+					}
+					
+					GroupBox{
+						Text("Chord Detected").foregroundColor(.red)
+						Text(midiHelper.keyStates.chords.getChordName(midiHelper.getArrayNotesOn()))
+					}
+				}
+			}
+			.frame(minWidth: 1000)
+			
 			.cornerRadius(25)
 			.padding(20)
 			.shadow(color: Color.black, radius: 5, x: 5, y: 5)
-            
-        }
-        HStack{
-            
-                GroupBox{
-                    
-                    Text("MIDI Scale - Notes State: 0 - 119").foregroundColor(.red)
-                    
-                    Text(keyStates.notesStateString)
-                    //var onoff = String(keyStates)
-                    //Text()
-                }
-                GroupBox{
-                    Text("Notes On").foregroundColor(.red)
-                    Button("Panic", action: {midiHelper.clear()})
-                    GroupBox{
-                        Text(midiHelper.keyStates.getNotesOn())
-                    }
-                }
-			/*
-                GroupBox{
-                    Text("Chord Detected").foregroundColor(.red)
-					Text(midiHelper.keyStates.chords.getChordName(midiHelper.getArrayNotesOn()))
-                }
-            */
-        }
-        .frame(minWidth: 1000)
-		
-			.cornerRadius(25)
-			.padding(20)
-			.shadow(color: Color.black, radius: 5, x: 5, y: 5)
-
-		
+			
+		}
         
     }
 }

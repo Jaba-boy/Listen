@@ -60,7 +60,7 @@ class MIDIHelper: ObservableObject{
             try midiManager.addInputConnection(
                 to: .allOutputs,
                 tag: Tags.midiIn,
-                receiver: .events { [weak self] events, timeStamp, source in
+				receiver: .events { [weak self] events, timeStamp, source in
                     self?.received(midiEvent: events)
                 }
             )
@@ -79,7 +79,10 @@ class MIDIHelper: ObservableObject{
 	
     
     public func clear(){
-		var none = "none"
+		let notesOn = getArrayNotesOn()
+		for note in notesOn{
+			sendMIDIOff(UInt7(note))
+		}
     }
     
     
@@ -262,8 +265,10 @@ class MIDIHelper: ObservableObject{
     }
     
     func destroyVirtualInputs() {
+		print("destroyVirtualInputs()")
         midiManager?.remove(.input, .all)
         midiManager?.remove(.output, .all)
+		createVirtualEndpoints()
     }
     
    
