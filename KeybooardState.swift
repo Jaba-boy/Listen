@@ -77,14 +77,14 @@ class KeyboardState: ObservableObject{
     
     public func getNotesOn() -> String{
         //var arrayOn: [String] = []
-        var retString = "[   "
+        var retString = ""
 		for i in 0..<keyStates.count{
             if keyStates[i]{
                 retString += getNoteName(UInt7(i)) + "   "
                 
             }
         }
-        return retString + "]"
+        return retString + "\n"
     }
     
     public func getStatusString(_ midinum: MIDINumber) -> String {

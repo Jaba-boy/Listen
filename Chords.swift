@@ -141,21 +141,15 @@ struct Chords{
     }
     
     func getChordName(_ notes: Array<Int>) -> String{
-        let temp = notes
-        var duplicates: Array<Chord> = []
-        for chord in allChords{
-            if chord.isEqual(temp){
-                //speech.speak(AVSpeechUtterance(string: chord.name))
-                duplicates.append(chord)
-            }
-        }
-        if duplicates.count == 1{
-            return duplicates[0].name
-        }else{
-            print(duplicates)
-        }
         
+		if  !notes.isEmpty{
+			for chord in allChords{
+				if chord.isEqual(notes){
+					return chord.name
+				}
+			}
+		}
         
-        return "___"
+        return ""
     }
 }
