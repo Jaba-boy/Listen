@@ -83,6 +83,8 @@ class MIDIHelper: ObservableObject{
 		for note in notesOn{
 			sendMIDIOff(UInt7(note))
 		}
+		
+		createVirtualEndpoints()
     }
     
     

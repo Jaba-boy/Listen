@@ -140,19 +140,22 @@ struct ContentView: View {
     
     
     var body: some View {
-		Label("Hello", systemImage: "pianokeys")
+		/*
+		Label("Listen App", systemImage: "pianokeys")
 			.font(.largeTitle)
 			.labelStyle(.titleAndIcon)
 			.imageScale(.large)
-
+		 */
+		VStack{
+			Image("IMG_0327")
+				.scaleEffect(0.2)
+			
+				.shadow(color: .black, radius: 20.0)
+		}.frame(width: 100, height: 75)
+			.padding(10)
 		
 		GroupBox{
-			HStack{
-				Image(systemName: "pianokeys")
-					.scaledToFill()
-					.padding(15.0)
-					.scaleEffect(5.0)
-			}
+			
 			HStack{
 				
 				
@@ -192,7 +195,7 @@ struct ContentView: View {
 					}
 					.cornerRadius(25)
 					.padding(20)
-					.shadow(color: Color.black, radius: 5, x: 5, y: 5)
+					//.shadow(color: Color.black, radius: 5, x: 5, y: 5)
 				}
 				
 				
@@ -208,7 +211,7 @@ struct ContentView: View {
 				}
 				.cornerRadius(25)
 				.padding(20)
-				.shadow(color: Color.black, radius: 5, x: 5, y: 5)
+				//.shadow(color: Color.black, radius: 5, x: 5, y: 5)
 				
 			}
 			HStack{
@@ -239,7 +242,7 @@ struct ContentView: View {
 			
 			.cornerRadius(25)
 			.padding(20)
-			.shadow(color: Color.black, radius: 5, x: 5, y: 5)
+			//.shadow(color: Color.black, radius: 5, x: 5, y: 5)
 			
 		}
 		.frame(minWidth: 1000)

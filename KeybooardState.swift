@@ -18,7 +18,7 @@ class KeyboardState: ObservableObject{
     
    var chords = Chords()
     var keyStates: MIDIStateArray
-    var arrayOnOff: String = ""
+    private var arrayOnOff: String = ""
     var midinotes: Array<(String,Int)> = []
     
     
