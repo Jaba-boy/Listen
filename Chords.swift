@@ -52,7 +52,7 @@ struct Chord{
 }
 
 struct Chords{
-    let speech = AVSpeechSynthesizer()
+    //let speech = AVSpeechSynthesizer()
     
     var allChords: Array<Chord> = []
     

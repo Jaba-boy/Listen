@@ -34,7 +34,8 @@ struct ListenApp: App {
     var midiOutSelectedDisplayName: String?
     
     init() {
-        
+		try? midiManager.start()
+		print("Starting MIDI Services")
         midiHelper.setup(midiManager: midiManager)
     }
     

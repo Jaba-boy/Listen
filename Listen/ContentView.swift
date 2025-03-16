@@ -190,6 +190,7 @@ struct ContentView: View {
 							.multilineTextAlignment(.center)
 							.lineLimit(nil)
 						//.padding()
+							.transition(.scale.animation(.default))
 							.frame(width: 1000, height: 310)
 						
 					}
