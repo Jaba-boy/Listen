@@ -140,21 +140,13 @@ struct ContentView: View {
     
     
     var body: some View {
-		/*
-		Label("Listen App", systemImage: "pianokeys")
-			.font(.largeTitle)
-			.labelStyle(.titleAndIcon)
-			.imageScale(.large)
-		 */
-		VStack{
-			Image("IMG_0327")
-				.scaleEffect(0.2)
+		
+		
 			
-				.shadow(color: .black, radius: 20.0)
-		}.frame(width: 100, height: 75)
-			.padding(10)
 		
 		GroupBox{
+			
+
 			
 			HStack{
 				
@@ -185,6 +177,15 @@ struct ContentView: View {
 				Toggle("Show MIDI Events", isOn: $isGroupBoxVisible).font(.title)
 				//.padding()
 				if isGroupBoxVisible {
+					
+						
+						Image("Image")
+						
+						//.frame(width: 1024, height: 700)
+						//.clipped()
+						//.scaleEffect(0.333)
+						//.frame(maxWidth: 1024)
+					
 					GroupBox(label: Text("MIDI Events")) {
 						eventLogView
 							.multilineTextAlignment(.center)
@@ -215,6 +216,7 @@ struct ContentView: View {
 				//.shadow(color: Color.black, radius: 5, x: 5, y: 5)
 				
 			}
+			/*
 			HStack{
 				GroupBox{
 					GroupBox{
@@ -232,11 +234,12 @@ struct ContentView: View {
 							Text(midiHelper.keyStates.getNotesOn())
 						}
 					}
-					
+					/*
 					GroupBox{
 						Text("Chord Detected").foregroundColor(.red)
 						Text(midiHelper.keyStates.chords.getChordName(midiHelper.getArrayNotesOn()))
 					}
+					 */
 				}
 			}
 			
@@ -244,6 +247,7 @@ struct ContentView: View {
 			.cornerRadius(25)
 			.padding(20)
 			//.shadow(color: Color.black, radius: 5, x: 5, y: 5)
+			 */
 			
 		}
 		.frame(minWidth: 1000)
@@ -280,18 +284,8 @@ extension ContentView {
         }
     }
 }
-/*
-extension MIDIIdentifier: RawRepresentable {
-    public typealias RawValue = Int
-    
-    public init?(rawValue: RawValue) {
-        self = Self(rawValue)
-    }
-    
-    public var rawValue: RawValue {
-        Int(self)
-    }
-}*/
+
+
 
 extension UInt7 {
     public static func random() -> Self {

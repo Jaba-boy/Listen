@@ -17,7 +17,7 @@ struct ListenApp: App {
         clientName: "Listen",
         model: "Listen",
         manufacturer: "Steve Rowe"
-    )
+	)
     
     @ObservedObject var midiHelper = MIDIHelper()
     
@@ -35,7 +35,10 @@ struct ListenApp: App {
     
     init() {
 		try? midiManager.start()
+<<<<<<< Updated upstream
 		print("Starting MIDI Services")
+=======
+>>>>>>> Stashed changes
         midiHelper.setup(midiManager: midiManager)
     }
     
@@ -58,6 +61,7 @@ struct ListenApp: App {
             #if os(macOS)
                 .toolbar { Spacer() } // coax unified titlebar to show
                 .frame(minHeight: 600)
+				
             #endif
         }
     }

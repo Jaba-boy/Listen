@@ -24,7 +24,7 @@ class MIDIHelper: ObservableObject{
     var chord: Array<Int> = []
     var devices = [String]()
     
-    weak var midiManager: ObservableMIDIManager?
+    var midiManager: ObservableMIDIManager?
     
     @Published
     public private(set) var receivedEvents: [MIDIEvent] = []
@@ -49,12 +49,7 @@ class MIDIHelper: ObservableObject{
             print("Notification Handler Called")
         }
         
-        do {
-            print("Starting MIDI services.")
-            try midiManager.start()
-        } catch {
-            print("Error starting MIDI services:", error.localizedDescription)
-        }
+        
         
         do {
             try midiManager.addInputConnection(
@@ -163,7 +158,7 @@ class MIDIHelper: ObservableObject{
         catch{
             print(error)
         }
-		print(midiEvent.debugDescription)
+		//print(midiEvent.debugDescription)
     }
    
     private func received(midiEvent: [MIDIEvent])  {
@@ -246,7 +241,7 @@ class MIDIHelper: ObservableObject{
                 uniqueID: .userDefaultsManaged(key: Tags.midiTestIn1),
 				receiver:
 						.events { [weak self] events, timeStamp, source in
-							self?.received(events: events)
+							self?.received(midiEvent: events)
 						}
 							
 							)
