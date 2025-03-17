@@ -17,7 +17,7 @@ import SwiftUI
 class KeyboardState: ObservableObject{
     
    var chords = Chords()
-    var keyStates: MIDIStateArray
+    @Published var keyStates: MIDIStateArray
     private var arrayOnOff: String = ""
     var midinotes: Array<(String,Int)> = []
     
