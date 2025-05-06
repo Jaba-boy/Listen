@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		017DC2302DCA530500E480DF /* MIDIKit in Frameworks */ = {isa = PBXBuildFile; productRef = 017DC22F2DCA530500E480DF /* MIDIKit */; };
 		8858B73F2D20B13E000A7946 /* ScrollRealTimeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8858B73E2D20B13E000A7946 /* ScrollRealTimeView.swift */; };
 		885D692C2D1F729400C0D4EF /* ListenApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885D692B2D1F729400C0D4EF /* ListenApp.swift */; };
 		885D692E2D1F729400C0D4EF /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885D692D2D1F729400C0D4EF /* ContentView.swift */; };
@@ -43,7 +42,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				017DC2302DCA530500E480DF /* MIDIKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -127,7 +125,6 @@
 			);
 			name = Listen;
 			packageProductDependencies = (
-				017DC22F2DCA530500E480DF /* MIDIKit */,
 			);
 			productName = Listen;
 			productReference = 885D69282D1F729400C0D4EF /* Listen.app */;
@@ -158,7 +155,6 @@
 			);
 			mainGroup = 885D691F2D1F729400C0D4EF;
 			packageReferences = (
-				017DC22E2DCA530500E480DF /* XCRemoteSwiftPackageReference "MIDIKit" */,
 			);
 			productRefGroup = 885D69292D1F729400C0D4EF /* Products */;
 			projectDirPath = "";
@@ -390,25 +386,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-		017DC22E2DCA530500E480DF /* XCRemoteSwiftPackageReference "MIDIKit" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://www.github.com/orchetect/MIDIKit";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 0.10.1;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		017DC22F2DCA530500E480DF /* MIDIKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 017DC22E2DCA530500E480DF /* XCRemoteSwiftPackageReference "MIDIKit" */;
-			productName = MIDIKit;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 885D69202D1F729400C0D4EF /* Project object */;
 }
