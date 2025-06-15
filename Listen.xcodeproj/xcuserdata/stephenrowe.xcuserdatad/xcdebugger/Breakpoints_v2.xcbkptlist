@@ -95,8 +95,7 @@
                   startingColumnNumber = "9223372036854775807"
                   endingColumnNumber = "9223372036854775807"
                   startingLineNumber = "38"
-                  endingLineNumber = "38"
-                  offsetFromSymbolStart = "813">
+                  endingLineNumber = "38">
                </Location>
                <Location
                   uuid = "1611314A-7CB2-44D2-A8F0-AEA2F03B9225 - afbea20e63a26101"
@@ -110,8 +109,7 @@
                   startingColumnNumber = "9223372036854775807"
                   endingColumnNumber = "9223372036854775807"
                   startingLineNumber = "30"
-                  endingLineNumber = "30"
-                  offsetFromSymbolStart = "351">
+                  endingLineNumber = "30">
                </Location>
                <Location
                   uuid = "1611314A-7CB2-44D2-A8F0-AEA2F03B9225 - afbea20e63a262e0"
@@ -125,8 +123,7 @@
                   startingColumnNumber = "9223372036854775807"
                   endingColumnNumber = "9223372036854775807"
                   startingLineNumber = "31"
-                  endingLineNumber = "31"
-                  offsetFromSymbolStart = "340">
+                  endingLineNumber = "31">
                </Location>
             </Locations>
          </BreakpointContent>
@@ -158,8 +155,7 @@
                   startingColumnNumber = "9223372036854775807"
                   endingColumnNumber = "9223372036854775807"
                   startingLineNumber = "121"
-                  endingLineNumber = "121"
-                  offsetFromSymbolStart = "89">
+                  endingLineNumber = "121">
                </Location>
                <Location
                   uuid = "35A7B42F-137B-413A-98DD-B57EFF4164D2 - d190733d6e1fbf3b"
@@ -173,8 +169,7 @@
                   startingColumnNumber = "9223372036854775807"
                   endingColumnNumber = "9223372036854775807"
                   startingLineNumber = "113"
-                  endingLineNumber = "113"
-                  offsetFromSymbolStart = "89">
+                  endingLineNumber = "113">
                </Location>
                <Location
                   uuid = "35A7B42F-137B-413A-98DD-B57EFF4164D2 - d190733d6e1fbffd"
@@ -188,8 +183,7 @@
                   startingColumnNumber = "9223372036854775807"
                   endingColumnNumber = "9223372036854775807"
                   startingLineNumber = "111"
-                  endingLineNumber = "111"
-                  offsetFromSymbolStart = "89">
+                  endingLineNumber = "111">
                </Location>
             </Locations>
          </BreakpointContent>
